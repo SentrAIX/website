@@ -1,0 +1,29 @@
+﻿# Redirects kept from the live site. build.mjs adds "/page.html -> /page" for every page and writes dist/_redirects.
+# Format: from to status. Add a line here whenever a URL is retired or renamed.
+
+# Old flat article / company files and retired or renamed URLs
+/join-the-team.html /company/join-the-team 301!
+/partners.html /company/partners 301!
+/governed-autonomous-testing.html /resources/governed-autonomous-testing 301!
+/validate-ai-generated-code.html /resources/validate-ai-generated-code 301!
+/b2b-saas-end-to-end-testing.html /resources/b2b-saas-end-to-end-testing 301!
+/join-the-team /company/join-the-team 301!
+/qna /faq 301!
+/blogs /resources 301!
+/blogs/:slug /resources/:slug 301!
+/resources/b2b-saas-testing /resources/b2b-saas-end-to-end-testing 301!
+/testaix /product 301!
+/how-it-works /product 301!
+/capabilities /product 301!
+/product/workflow-discovery /product 301!
+/product/release-evidence /product 301!
+/product/governance /product/governed-autonomy 301!
+/governed-autonomy /product/governed-autonomy 301!
+/azure /product/azure 301!
+/partners /company/partners 301!
+/careers /company/join-the-team 301!
+/compare /resources 301!
+/cohort-1 /pricing 301!
+/governed-autonomous-testing /resources/governed-autonomous-testing 301!
+/validate-ai-generated-code /resources/validate-ai-generated-code 301!
+/b2b-saas-end-to-end-testing /resources/b2b-saas-end-to-end-testing 301!

@@ -1,0 +1,76 @@
+---
+title: Design system | SentrAIx website
+description: The building blocks of the SentrAIx website: colours, type, buttons, chips, cards, sections and product mocks. Preview builds only.
+name: Design system
+draft: true
+breadcrumbs: true
+---
+  <section class="section" style="padding-top:40px"><div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Preview only</span>
+      <h1 class="h1" style="margin-top:16px">Design system</h1>
+      <p class="lead">Every page is built from these parts. Use them as they are; add a new part here first, then use it on a page. This page is never built for production.</p>
+    </div>
+
+    <h2 class="h2" id="colour">Colour</h2>
+    <p class="body" style="margin:8px 0 24px">From the brand book. Signal is the accent: about once per screen. Pass and Fail are for product status only.</p>
+    <div class="grid4 ds-swatches">
+      <div class="card"><div class="ds-sw" style="background:#0A0A0A"></div><h3 class="h3">Ink #0A0A0A</h3><p class="body">Headlines, body text, primary buttons, dark sections</p></div>
+      <div class="card"><div class="ds-sw" style="background:#4A4A4A"></div><h3 class="h3">Charcoal #4A4A4A</h3><p class="body">Logo, navigation, quiet marks</p></div>
+      <div class="card"><div class="ds-sw" style="background:#F1F1EE"></div><h3 class="h3">Mist #F1F1EE</h3><p class="body">Alternate sections, panels, footer</p></div>
+      <div class="card"><div class="ds-sw" style="background:#FFFFFF;border:1px solid var(--line)"></div><h3 class="h3">White #FFFFFF</h3><p class="body">Page canvas, cards</p></div>
+      <div class="card"><div class="ds-sw" style="background:#FF4A1C"></div><h3 class="h3">Signal #FF4A1C</h3><p class="body">One accent per screen: a highlight, a dot, a ring</p></div>
+      <div class="card"><div class="ds-sw" style="background:#007A41"></div><h3 class="h3">Pass #007A41</h3><p class="body">Passed, live, approved</p></div>
+      <div class="card"><div class="ds-sw" style="background:#E5001F"></div><h3 class="h3">Fail #E5001F</h3><p class="body">Failed, broken</p></div>
+      <div class="card"><div class="ds-sw" style="background:#55554F"></div><h3 class="h3">Text 2 #55554F</h3><p class="body">Secondary text (passes WCAG AA on white and mist)</p></div>
+    </div>
+
+    <h2 class="h2" id="type" style="margin-top:72px">Type</h2>
+    <p class="body" style="margin:8px 0 24px">Manrope only. One <code>h1</code> per page; headings never skip a level.</p>
+    <div class="card" style="display:grid;gap:22px">
+      <div><p class="small">.display (h1 on home and product heroes)</p><p class="display" style="font-size:56px">AI that does the work.</p></div>
+      <div><p class="small">.h1 (h1 on other pages, h2 section titles)</p><p class="h1">Writing code got fast.</p></div>
+      <div><p class="small">.h2 (sub-section titles)</p><p class="h2">Test the apps you ship.</p></div>
+      <div><p class="small">.h3 (card titles)</p><p class="h3">Every claim has evidence</p></div>
+      <div><p class="small">.lead</p><p class="lead">A short paragraph under a title, at most three lines.</p></div>
+      <div><p class="small">.body</p><p class="body">Card and list text. Plain words, short sentences, no jargon.</p></div>
+      <div><p class="small">.eyebrow, .eyebrow.signal, .mark</p><span class="eyebrow">Section label</span> &nbsp; <span class="eyebrow signal">Hero label</span> &nbsp; <span class="h3"><span class="mark">highlighted words</span></span></div>
+    </div>
+
+    <h2 class="h2" id="buttons" style="margin-top:72px">Buttons, links and chips</h2>
+    <div class="card" style="margin-top:24px">
+      <div class="actions" style="margin-top:0"><a class="btn" href="#buttons">.btn</a><a class="btn ghost" href="#buttons">.btn.ghost</a><a class="btn sm" href="#buttons">.btn.sm</a><a class="link" href="#buttons">.link</a></div>
+      <div class="actions"><span class="chip live"><i></i>.chip.live</span><span class="chip soon"><i></i>.chip.soon</span><span class="chip"><i></i>.chip</span></div>
+      <p class="body" style="margin-top:20px">One primary button per section. On dark sections use <code>.btn.light</code> and <code>.btn.ghost-light</code>.</p>
+    </div>
+    <div class="cta" style="margin-top:20px;grid-template-columns:1fr"><div class="actions" style="justify-content:flex-start"><a class="btn light" href="#buttons">.btn.light</a><a class="btn ghost-light" href="#buttons">.btn.ghost-light</a></div></div>
+
+    <h2 class="h2" id="blocks" style="margin-top:72px">Blocks</h2>
+    <p class="body" style="margin:8px 0 24px">Sections: <code>.section</code>, <code>.section.mist</code>, <code>.section.dark</code>, <code>.section.tight</code>; alternate them so two neighbours never share a background. Grids: <code>.grid2</code>, <code>.grid3</code>, <code>.grid4</code>, <code>.split</code> (<code>.rev</code> swaps sides). Section heading: <code>.head</code>.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></div><h3 class="h3">.card with .ico</h3><p class="body">Feature cards. Icon, title, two lines.</p></div>
+      <div class="card"><h3 class="h3">.checks list</h3><ul class="checks"><li><span><b>Bold lead.</b> Then the detail.</span></li><li><span>A plain item.</span></li></ul></div>
+      <div class="card"><h3 class="h3">.cat rows</h3><div class="cat" style="margin-top:12px"><div class="cat-row"><span class="sq">ERP</span><span><b>Finance</b><small>Approved</small></span></div></div></div>
+    </div>
+    <div class="grid2" style="margin-top:24px">
+      <div class="mock"><div class="mock-h"><span>.mock with .steps</span><span class="small">label</span></div><ol class="steps"><li><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Passed step<span class="ok">Passed</span></li><li><span class="st bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></span>Failed step<span class="note">Reason</span></li></ol><div class="mock-foot"><span>Primary</span><span class="alt">Secondary</span></div></div>
+      <div class="pack"><div class="pack-h"><b>.pack (evidence, tickets)</b><span class="chip live"><i></i>State</span></div><div class="pack-rows"><div><span>Label</span><span>Value</span></div><div><span>Label</span><span class="pass">Passed</span></div></div></div>
+    </div>
+    <div class="grid2" style="margin-top:24px">
+      <div class="chat"><div><p class="who">Person</p><div class="bubble me">.bubble.me</div></div><div><p class="who">Product</p><div class="bubble ai">.bubble.ai</div></div></div>
+      <ol class="flow" style="grid-template-columns:repeat(3,1fr)"><li><h3 class="h3">.flow</h3><p class="body">Numbered</p></li><li class="hi"><h3 class="h3">li.hi</h3><p class="body">Signal dot</p></li><li><h3 class="h3">Step</h3><p class="body">Text</p></li></ol>
+    </div>
+
+    <h2 class="h2" id="rules" style="margin-top:72px">Writing and SEO rules</h2>
+    <div class="card" style="margin-top:24px">
+      <ul class="checks">
+        <li><span><b>Title</b> 15 to 60 characters, unique, main phrase first, " | SentrAIx" last.</span></li>
+        <li><span><b>Description</b> 70 to 160 characters, unique, says what the page gives the reader.</span></li>
+        <li><span><b>One h1</b> that matches the page's topic; headings in order.</span></li>
+        <li><span><b>Links</b> are root paths without .html (<code>/contact</code>); retired URLs get a line in <code>src/redirects.txt</code>.</span></li>
+        <li><span><b>Images</b> have alt text (empty only when decorative) and width and height.</span></li>
+        <li><span><b>Claims</b> are true today. Roadmap items say so. Product mocks use made-up data, never a customer's.</span></li>
+      </ul>
+      <p class="body" style="margin-top:16px">The build checks most of these and fails when one is broken.</p>
+    </div>
+  </div></section>
