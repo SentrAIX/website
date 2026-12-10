@@ -1,4 +1,4 @@
-# Site plan (for approval)
+﻿# Site plan (for approval)
 
 One SentrAIx site with two products. Every URL that exists today keeps working: it is rebuilt in place, or it gets a 301.
 
@@ -7,10 +7,10 @@ One SentrAIx site with two products. Every URL that exists today keeps working: 
 | URL | Page | Today | Plan |
 |---|---|---|---|
 | `/` | Home: SentrAIx, TestAIx and AppAIx | **Rebuilt** | Done |
-| `/appaix` | AppAIx | **New** | Done |
+| `/appaix` | AppAIx | **New** | Done; rewritten 12-10 from the deck and the AppAIx copy doc (design partners) |
 | `/product` | TestAIx | **Rebuilt** | Done (12-10). Old anchors `#overview`, `#how-it-works`, `#capabilities` kept |
 | `/product/integrations` | TestAIx integrations: CI/CD, CLI, Claude | Old design | Rebuild |
-| `/product/azure` | Azure deployment | Old design | Rebuild as SentrAIx-wide (TestAIx today, AppAIx next) |
+| `/product/azure` | Azure deployment | **Rebuilt** | Done (12-10), with an AppAIx section |
 | `/product/governed-autonomy` | Governed autonomy | Old design | Rebuild as SentrAIx-wide: it is the rule behind both products |
 | `/pricing` | TestAIx plans | Old design | Rebuild; AppAIx shown as "early access, talk to us" |
 | `/use-cases` | Who TestAIx is for | Old design | Rebuild |
@@ -22,8 +22,8 @@ One SentrAIx site with two products. Every URL that exists today keeps working: 
 | `/resources` | Blog index | Old design | Rebuild (type collection) |
 | `/resources/*` (3 articles) | Articles | Old design | Rebuild (type article, with dates) |
 | `/faq` | QnA | Old design | Rebuild (type faq); add an AppAIx section |
-| `/security` | Security | Old design | Rebuild |
-| `/contact` | Contact form | Old design (AppAIx option added) | Rebuild |
+| `/security` | Security | **Rebuilt** | Done (12-10): AppAIx section, vulnerability disclosure (`security.txt` points here) |
+| `/contact` | Contact form | **Rebuilt** | Done (12-10). `?interest=AppAIx` shows the design-partner version. Netlify form name `contact` unchanged |
 | `/privacy`, `/terms`, `/disclaimer` | Legal | Old design | Restyle only; wording is yours or your lawyer's |
 | `/subscribe`, `/subscribe-return`, `/testsubscribe*` | Stripe checkout (noindex) | Old design | Restyle last; need the Stripe functions at go-live |
 | `/404` | Not found | **Rebuilt** | Done |
@@ -33,11 +33,26 @@ One SentrAIx site with two products. Every URL that exists today keeps working: 
 
 1. **TestAIx URL.** Keep `/product` (recommended: it has the search history and links) or move it to `/testaix` with a 301.
 2. **Legal pages.** Privacy, Terms and Responsible use speak only of TestAIx. Do they need AppAIx wording before go-live?
-3. **Order.** Recommended: `/product`, `/pricing`, `/contact`, `/company`, `/faq`, then the rest.
+3. **Order.** Recommended next: `/pricing`, `/company`, `/faq`, then the rest.
 
-## Rule: AppAIx copy comes only from the pre-seed deck (decided 12-10)
+## Rule: AppAIx claims need a source (decided 12-10)
 
-Every AppAIx claim on the site (`/appaix`, the AppAIx parts of `/`, and any page rebuilt later) must be in the AppAIx pre-seed deck (v3). Nothing beyond it. Customer logos: CreditLink stays; GoBro is not shown.
+Every AppAIx claim on the site must be in the AppAIx pre-seed deck (v3), or in copy you have confirmed. Customer logos: CreditLink stays; GoBro is not shown.
+
+## AppAIx copy doc (12-10): left out until you confirm
+
+- **What IT controls**, from the product brief: keys stored encrypted and never shown to builders or AI; limits on AI models, budgets and rate limits; sign-in with Entra ID or Okta and roles; GitHub or Azure DevOps by name; "each environment keeps its own data, settings and connections". The page and `/security` show only the deck-backed lines.
+- **Design partners**: the benefit beyond "a direct say in the first release" (pricing?), the time you ask for, whether partners pay, and "one app built with our team".
+- **Reply time** ("within [n] business days") and the 30-minute call: the contact page says "we reply by email" and "a call" until you give numbers.
+- **A contact email** for the form failure message: it gives the phone number until then.
+- **Founder**: no photo; headline is "Who is behind AppAIx" (the doc's "lived the IT queue" was marked to check). LinkedIn link is the one from the old footer.
+- **Video**: the hero panel is a recreation, captioned as one. Swap in a 60 to 90 second video of the development build when it exists.
+- **"Past releases ready to restore"** (Run step): not in the deck, so the step says "release history and an audit trail".
+
+## At go-live
+
+- The "Powered by Netlify" badge covers text on phones. It comes from Netlify, not from this code: switch it off in the Netlify site settings.
+- Search hiding: the production build (sentraix.com URL) already drops `noindex`, the `X-Robots-Tag` header and the block-all robots.txt. Previews keep them.
 
 ## Found while checking
 
@@ -47,3 +62,4 @@ Every AppAIx claim on the site (`/appaix`, the AppAIx parts of `/`, and any page
 - `/appaix` and the AppAIx parts of `/` rewritten from the pre-seed deck (v3) on 12-10. The three figures on `/appaix` are copied from the deck, not checked against the reports.
 - The cookie banner (`src/assets/analytics.js`) used the old navy colours; restyled to Ink on 12-10.
 - Fonts are TTF (about 90 KB each). WOFF2 would be about half that; worth doing before go-live.
+

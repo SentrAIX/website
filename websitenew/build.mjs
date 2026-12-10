@@ -45,6 +45,11 @@ const LEGACY_PALETTE = {
   '#9EE09F': '#3DDC8E',
 };
 const LEGACY_RGB = { '30,41,59': '10,10,10', '127,212,131': '61,220,142', '60,40,0': '10,10,10' };
+// Old-design pages and their script link to https://sentraix.com/...; on a preview that leaves the preview for the live
+// site. Clickable links become root paths. Canonical, og:url and share images stay absolute, as they must.
+const ORIGIN_LINK = /(<a\b[^>]*?\shref=")https?:\/\/(?:www\.)?sentraix\.com(\/[^"]*)?"/g;
+const localLinks = (html) => html.replace(ORIGIN_LINK, (m, a, p) => `${a}${p || '/'}"`);
+const localScriptLinks = (js) => js.replace(/(['"`])https?:\/\/(?:www\.)?sentraix\.com(\/[^'"`]*)?\1/g, (m, q, p) => `${q}${p || '/'}${q}`);
 function recolour(text) {
   return text
     .replace(/#[0-9A-Fa-f]{6}\b/g, (h) => LEGACY_PALETTE[h.toUpperCase()] || h)
@@ -170,13 +175,16 @@ async function build() {
   const legacyCss = recolour(await fs.readFile(path.join(ROOT, 'public', LEGACY_CSS), 'utf8')) + '\n.ribbon{display:none}\n';
   const legacyCssPath = `/assets/v2/legacy.${hash(legacyCss)}.css`;
   await write(legacyCssPath.slice(1), legacyCss);
+  for (const js of (await walk(path.join(ROOT, 'public', 'assets', 'js'))).filter((f) => f.endsWith('.js'))) {
+    await write(posix(path.relative(path.join(ROOT, 'public'), js)), localScriptLinks(await fs.readFile(js, 'utf8')));
+  }
   const built = new Set(pages.map((p) => p.route));
   const legacy = [];
   for (const f of (await walk(path.join(ROOT, 'legacy'))).filter((f) => f.endsWith('.html'))) {
     const rel = path.relative(path.join(ROOT, 'legacy'), f);
     const route = routeOf(rel);
     if (built.has(route)) continue; // rebuilt: the new page wins
-    let html = recolour(await fs.readFile(f, 'utf8')).replaceAll(LEGACY_CSS, legacyCssPath);
+    let html = localLinks(recolour(await fs.readFile(f, 'utf8')).replaceAll(LEGACY_CSS, legacyCssPath));
     const noindex = /name="robots" content="noindex/.test(html);
     if (!PRODUCTION && !noindex) html = html.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">');
     await write(fileOf(route), html);

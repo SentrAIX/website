@@ -28,7 +28,7 @@ export const nav = [
     label: 'Products', id: 'products', wide: true,
     items: [
       { href: '/product', title: 'TestAIx', chip: ['live', 'Live'], text: 'AI testing for web apps. Walks your customer journeys before every release and brings the evidence.' },
-      { href: '/appaix', title: 'AppAIx', chip: ['soon', 'Early access'], text: 'Describe the business app you need. It is built, connected to your systems, tested and approved.' },
+      { href: '/appaix', title: 'AppAIx', chip: ['soon', 'In development'], text: 'Describe the business app you need. AI builds it, and a person approves it.' },
     ],
     foot: [
       { href: '/pricing', label: 'TestAIx plans' },
@@ -91,7 +91,7 @@ export const products = {
     url: 'https://sentraix.com/appaix',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
-    description: 'AppAIx lets a company describe the app it needs, then builds it, connects it to the company\'s own systems, proves it works and puts it live safely.',
+    description: 'AppAIx, in development, lets a company describe the business app it needs, builds it as ordinary code and connects it only to systems IT approved. Testing against those systems and evidence for approvers are planned for the first release.',
     brand: { '@id': 'https://sentraix.com/#organization' },
   },
 };

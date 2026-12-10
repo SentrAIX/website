@@ -280,6 +280,16 @@ main:focus{outline:none}
 .src{font-size:13px;color:var(--text-3);margin-top:8px}
 .caption{font-size:13px;color:var(--text-3);margin-top:12px}
 
+/* questions (details.qa; on a type: faq page they also become FAQ structured data) */
+.qas{display:grid;gap:10px;max-width:880px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 20px}
+.section.mist .qa{border-color:transparent}
+.qa summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:700;font-size:17px;line-height:1.4;position:relative;color:var(--ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:0;top:14px;font-size:24px;font-weight:500;color:var(--text-2)}
+.qa[open] summary::after{content:"\2013"}
+.qa>div{padding:0 0 20px;color:var(--text-2);font-size:16px;line-height:1.65}
+
 /* plan cards */
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .plan{display:flex;flex-direction:column}
@@ -306,10 +316,22 @@ main:focus{outline:none}
 .cta::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;border:44px solid var(--signal);opacity:.9}
 
 /* forms */
-.form{display:grid;gap:14px}
-.form label{display:grid;gap:6px;font-size:14px;font-weight:700}
-.form input,.form select,.form textarea{height:48px;border:1px solid var(--line-2);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;background:#fff}
-.form textarea{height:110px;padding:12px 14px;resize:vertical}
+[hidden]{display:none!important}
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,6vw,88px);align-items:start}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(24px,3vw,36px)}
+.form{display:grid;gap:16px}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
+.form label small{font-size:13px;font-weight:500;color:var(--text-3)}
+.form input,.form select,.form textarea{width:100%;height:48px;border:1px solid var(--line-2);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;font-weight:500;background:#fff;color:var(--ink)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.form textarea{height:120px;padding:12px 14px;resize:vertical}
+.form .note{font-size:13px;color:var(--text-2)}
+.form .bad{font-size:14px;font-weight:600;color:var(--fail)}
+.next{counter-reset:n;display:grid;gap:18px;margin-top:24px}
+.next li{counter-increment:n;display:flex;gap:14px;font-size:16px;color:var(--text-2);line-height:1.55}
+.next li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.next li b{color:var(--ink)}
 
 /* footer */
 .site-footer{background:var(--mist);padding:72px 0 32px;margin-top:0}
@@ -332,9 +354,10 @@ main:focus{outline:none}
 code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;background:var(--mist);padding:1px 6px;border-radius:5px}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.pcard,.btn{transition:none}}
+/* hidden only when the script runs (html.js), so a page never stays blank without it */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.pcard,.btn{transition:none}}
 
 /* responsive */
 @media (max-width:1040px){
@@ -346,7 +369,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;b
   .menu-btn{display:inline-flex;align-items:center}
   .nav-cta{margin-left:0}
   .nav-cta .signin{display:none}
-  .hero-grid,.split,.pair,.deploy,.cta{grid-template-columns:1fr}
+  .hero-grid,.split,.pair,.deploy,.cta,.contact{grid-template-columns:1fr}
   .split.rev>:first-child{order:0}
   .grid4,.princ,.plans,.status.four{grid-template-columns:1fr 1fr}
   .grid3,.status,.stats{grid-template-columns:1fr}
@@ -366,4 +389,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;b
   .logos{gap:22px}
   .term{font-size:12px;padding:16px}
   .ex{grid-template-columns:1fr 1fr}
+  .form .row2{grid-template-columns:1fr}
+  .cta{padding-top:104px}
+  .cta::after{width:150px;height:150px;border-width:28px;right:-56px;top:-56px}
 }

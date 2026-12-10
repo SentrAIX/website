@@ -1,0 +1,74 @@
+---
+title: Contact SentrAIx | TestAIx demos and AppAIx design partners
+description: Book a TestAIx demo, ask about plans, security or Azure, or tell us about the app your team is waiting for and become an AppAIx design partner.
+name: Contact
+section: contact
+type: contact
+updated: 2026-12-10
+---
+  <section class="section" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap contact">
+    <div>
+      <span class="eyebrow signal" data-for="general">Contact</span>
+      <span class="eyebrow signal" data-for="appaix" hidden>AppAIx · Design partners</span>
+      <h1 class="h1" style="margin-top:16px"><span data-for="general">Tell us the journey that worries you.</span><span data-for="appaix" hidden>Tell us about the app your team is waiting for.</span></h1>
+      <p class="lead" style="margin-top:18px" data-for="general">Bring the workflow that needs more confidence. We'll start there and tell you honestly whether TestAIx can help.</p>
+      <p class="lead" style="margin-top:18px" data-for="appaix" hidden>A few lines are enough. We'll tell you honestly whether AppAIx is a fit today, and what would have to wait for the first release.</p>
+
+      <div data-for="general">
+        <h2 class="h3" style="margin-top:40px">What we can help with</h2>
+        <ul class="checks">
+          <li><span><b>Fit:</b> whether your application suits TestAIx today.</span></li>
+          <li><span><b>Priorities:</b> which journeys to test first.</span></li>
+          <li><span><b>Deployment:</b> hosted SaaS or your own Azure.</span></li>
+        </ul>
+        <p class="body" style="margin-top:24px">Building a new business app? <a class="link" href="/contact?interest=AppAIx">Become an AppAIx design partner</a></p>
+      </div>
+      <div data-for="appaix" hidden>
+        <h2 class="h3" style="margin-top:40px">What happens next</h2>
+        <ol class="next">
+          <li><span>We read your request and reply by email.</span></li>
+          <li><span>We set up a call about the app, your systems and who approves changes.</span></li>
+          <li><span>If it's a fit, we agree on one first app together.</span></li>
+        </ol>
+      </div>
+      <p class="body" style="margin-top:32px">Aurora, Illinois, USA<br><a class="link" href="tel:+13124681384">+1 (312) 468-1384</a></p>
+    </div>
+
+    <div class="form-card" id="form">
+      <form class="form" id="contact-form" name="contact" method="POST" action="/contact" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden><label>Leave this empty: <input name="bot-field"></label></p>
+        <div class="row2">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="row2">
+          <label>Company<input name="company" autocomplete="organization" required></label>
+          <label data-for="general">Interested in<select name="interest"><option>Product demo</option><option>AppAIx</option><option>Pricing</option><option>Azure deployment</option><option>Security review</option><option>Partnership</option></select></label>
+          <label data-for="appaix" hidden><span>Your role <small>(optional)</small></span><input name="role" autocomplete="organization-title" placeholder="For example, head of applications"></label>
+        </div>
+        <div data-for="general"><label>How can we help?<textarea name="message" required placeholder="For example: after billing releases, upgrades sometimes don't unlock Pro features."></textarea></label></div>
+        <div data-for="appaix" hidden>
+          <input type="hidden" name="interest" value="AppAIx">
+          <div class="form">
+            <label>What should the app do?<textarea name="message" required placeholder="For example: sales managers approve discounts above 10%"></textarea></label>
+            <label>Which systems must it connect to? <small>Optional. For example, SAP, Salesforce or an internal database</small><input name="systems"></label>
+            <label>Does your company run on Azure?<select name="azure"><option value="">Choose one</option><option>Yes</option><option>Partly</option><option>No</option><option>Not sure</option></select></label>
+          </div>
+        </div>
+        <p class="note">Please don't include passwords, customer data or other confidential details.</p>
+        <p class="bad" data-err hidden>Please fill in the required fields and use a valid work email.</p>
+        <p class="bad" data-fail hidden>Your message didn't go through. Please try again, or call us at +1 (312) 468-1384.</p>
+        <div><button class="btn" type="submit">Send</button></div>
+      </form>
+      <div id="thanks" tabindex="-1" hidden>
+        <h2 class="h2">Thank you. We have your message.</h2>
+        <p class="body" style="margin-top:10px">We'll reply to the email address you gave.</p>
+      </div>
+      <div id="thanks-appaix" tabindex="-1" hidden>
+        <h2 class="h2">Thanks, we have it.</h2>
+        <p class="body" style="margin-top:10px">We'll reply to your work email. While you wait, see how TestAIx tests web apps today.</p>
+        <div class="actions"><a class="btn" href="/product">See TestAIx</a></div>
+      </div>
+    </div>
+  </div></section>

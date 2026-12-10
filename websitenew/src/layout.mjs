@@ -77,6 +77,7 @@ function head(page, crumbs, ctx) {
 <link rel="apple-touch-icon" href="/assets/images/sentraix-logo-512.png">
 <link rel="preload" href="/assets/fonts/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-700.ttf" as="font" type="font/ttf" crossorigin>
+<script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="${ctx.asset('site.css')}">
 <script type="application/ld+json">${graph(page, crumbs)}</script>
 ${ctx.production ? `<script src="${ctx.asset('analytics.js')}" defer></script>\n` : ''}</head>`;
