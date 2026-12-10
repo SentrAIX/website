@@ -197,7 +197,13 @@ main:focus{outline:none}
 .flow-tags{display:grid;grid-template-columns:repeat(6,1fr);margin-top:28px;gap:0}
 .flow-tag{border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
 .flow-tag.a{grid-column:1/7;background:var(--ink);color:#fff}
-.flow-tag.t{grid-column:4/6;background:var(--mist);color:var(--ink);margin-top:8px;border:1px dashed var(--line-2)}
+.flow-tag.t{grid-column:4/5;background:#fff;color:var(--pass);margin-top:8px;border:1px solid var(--line-2)}
+.section.mist .flow-tag.t{background:#fff}
+.flow-key{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:24px;font-size:14px;color:var(--text-2)}
+.flow-key span{display:inline-flex;align-items:center;gap:8px}
+.flow-key i{width:9px;height:9px;border-radius:50%;background:var(--charcoal)}
+.flow-key i.k-hi{background:var(--signal)}
+.flow-key i.k-t{border-radius:3px;background:#fff;border:1px solid var(--line-2)}
 
 /* split rows */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
@@ -217,7 +223,7 @@ main:focus{outline:none}
 .pack-h b{font-size:17px}
 .pack-rows{display:grid;gap:0}
 .pack-rows div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
-.pack-rows div span:first-child{color:var(--text-2)}
+.pack-rows div span:first-child{color:var(--text-2);flex:none}
 .pack-rows div span:last-child{font-weight:700;text-align:right}
 .pack-rows .pass{color:var(--pass)}
 .pack-sign{display:flex;align-items:center;gap:12px;margin-top:16px}
@@ -231,6 +237,13 @@ main:focus{outline:none}
 .bubble.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
 .bubble.ai ol{list-style:decimal;padding-left:20px;margin-top:8px;display:grid;gap:4px;color:var(--text-2)}
 .who{font-size:12px;font-weight:700;color:var(--text-3);margin-bottom:4px}
+
+/* request mock (AppAIx development build) */
+.prompt-h{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.prompt{background:var(--mist);border-radius:10px;padding:14px;font-size:14px;line-height:1.5;min-height:84px;margin-top:12px;color:var(--ink)}
+.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ex span{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.4;color:var(--text-2)}
+.ex b{display:block;font-size:13px;color:var(--ink)}
 
 /* catalog mock */
 .cat{display:grid;gap:10px}
@@ -259,6 +272,13 @@ main:focus{outline:none}
 .status ul{display:grid;gap:10px}
 .status li{font-size:15px;color:var(--text-2);padding-left:16px;position:relative}
 .status li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:2px;background:var(--line-2)}
+.status.four{grid-template-columns:repeat(4,1fr)}
+
+/* stats (with a source under each) */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(48px,6vw,72px)}
+.stat{font-size:clamp(44px,5vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-bottom:14px}
+.src{font-size:13px;color:var(--text-3);margin-top:8px}
+.caption{font-size:13px;color:var(--text-3);margin-top:12px}
 
 /* plan cards */
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -328,8 +348,8 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;b
   .nav-cta .signin{display:none}
   .hero-grid,.split,.pair,.deploy,.cta{grid-template-columns:1fr}
   .split.rev>:first-child{order:0}
-  .grid4,.princ,.plans{grid-template-columns:1fr 1fr}
-  .grid3,.status{grid-template-columns:1fr}
+  .grid4,.princ,.plans,.status.four{grid-template-columns:1fr 1fr}
+  .grid3,.status,.stats{grid-template-columns:1fr}
   .flow,.flow-tags{grid-template-columns:repeat(3,1fr)}
   .flow li{padding-bottom:24px}
   .flow-tags{display:none}
@@ -340,9 +360,10 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;b
 @media (max-width:620px){
   body{font-size:16px}
   .nav-cta .btn{display:none}
-  .grid2,.grid4,.princ,.flow,.plans{grid-template-columns:1fr}
+  .grid2,.grid4,.princ,.flow,.plans,.status.four{grid-template-columns:1fr}
   .pcard{padding:24px}
   .proof{flex-direction:column;align-items:flex-start}
   .logos{gap:22px}
   .term{font-size:12px;padding:16px}
+  .ex{grid-template-columns:1fr 1fr}
 }

@@ -21,6 +21,38 @@ const DIST = path.join(ROOT, 'dist');
 const PRODUCTION = process.argv.includes('--production')
   || (process.env.CONTEXT === 'production' && /^https:\/\/(www\.)?sentraix\.com\/?$/.test(process.env.URL || ''));
 const LEGACY_ANALYTICS = 'assets/js/analytics.0a34fbd58b.js'; // old-design pages load this name
+const LEGACY_CSS = '/assets/css/site.fa4e456df9.css'; // old-design stylesheet, recoloured on the way out
+
+// Old-design pages use the pitch deck's navy, cream and pencil red. Until each page is rebuilt, the build maps those
+// colours (in the old stylesheet and in each page's inline SVG) onto the brand book: Ink, Charcoal, Mist, White,
+// Signal, Pass. The files in legacy/ and public/ are not changed.
+const LEGACY_PALETTE = {
+  // navy and its tints -> ink and greys
+  '#1E293B': '#0A0A0A', '#111A2A': '#0A0A0A', '#1E1E1E': '#0A0A0A', '#26354D': '#1F1F1F', '#26344B': '#161616',
+  '#2A3850': '#262626', '#33425C': '#333333', '#34435C': '#333333', '#3B4A63': '#3A3A3A', '#2F405C': '#4A4A4A',
+  '#34508A': '#4A4A4A', '#4A5A75': '#55554F', '#4B5160': '#55554F', '#5F6470': '#55554F', '#7F8BA3': '#85857E',
+  '#8A8E96': '#85857E', '#9AA4B6': '#A3A39C', '#A6AAB2': '#A3A39C', '#B9BDC6': '#B4B4AE', '#C9CFDA': '#D2D2CB',
+  '#CDD2E4': '#D2D2CB', '#E4E7EE': '#E2E2DC', '#E7E9F3': '#F1F1EE', '#E8EBF2': '#F1F1EE', '#EDF0F6': '#F1F1EE',
+  // cream -> white, mist and brand lines
+  '#F3EFE5': '#FFFFFF', '#FCFBF8': '#FFFFFF', '#FBF9F4': '#F1F1EE', '#FAF8F3': '#F1F1EE', '#F7F5EF': '#F1F1EE',
+  '#F4F1EA': '#F1F1EE', '#F1EEE7': '#F1F1EE', '#EEEAE1': '#F1F1EE', '#EEE9DD': '#F1F1EE', '#ECE8DF': '#F1F1EE',
+  '#EAE6DC': '#F1F1EE', '#ECE6D8': '#E2E2DC', '#E4E0D6': '#E2E2DC', '#E4DFD4': '#E2E2DC', '#E3DED3': '#E2E2DC',
+  '#DDD6C6': '#E2E2DC', '#DCD6CA': '#E2E2DC', '#DCD3C0': '#E2E2DC', '#DAD4C8': '#E2E2DC', '#D6D3CB': '#E2E2DC',
+  '#D5D0C6': '#E2E2DC', '#E4D5B7': '#E2E2DC', '#CFCAC0': '#D2D2CB', '#C9C6BE': '#D2D2CB',
+  // pencil red and yellow -> signal; green -> pass
+  '#C2412D': '#FF4A1C', '#A3321F': '#B8330F', '#7A2A1C': '#8A2A0D', '#F6DED6': '#FFE9E2', '#FFF3C4': '#FFE9E2',
+  '#C8A04A': '#B8330F', '#2E7D32': '#007A41', '#E6F2E2': '#E3F2EA', '#C9F2CB': '#E3F2EA', '#7FD483': '#3DDC8E',
+  '#9EE09F': '#3DDC8E',
+};
+const LEGACY_RGB = { '30,41,59': '10,10,10', '127,212,131': '61,220,142', '60,40,0': '10,10,10' };
+function recolour(text) {
+  return text
+    .replace(/#[0-9A-Fa-f]{6}\b/g, (h) => LEGACY_PALETTE[h.toUpperCase()] || h)
+    .replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g, (m, r, g, b) => {
+      const to = LEGACY_RGB[`${r},${g},${b}`];
+      return to ? m.replace(/\(\s*\d+\s*,\s*\d+\s*,\s*\d+/, '(' + to) : m;
+    });
+}
 
 const errors = [];
 const warnings = [];
@@ -134,14 +166,17 @@ async function build() {
     await write(fileOf(page.route), render(page, crumbs, ctx));
   }
 
-  // 4. old-design pages, until each is rebuilt in src/pages
+  // 4. old-design pages, until each is rebuilt in src/pages: recoloured to the brand palette, ribbon removed
+  const legacyCss = recolour(await fs.readFile(path.join(ROOT, 'public', LEGACY_CSS), 'utf8')) + '\n.ribbon{display:none}\n';
+  const legacyCssPath = `/assets/v2/legacy.${hash(legacyCss)}.css`;
+  await write(legacyCssPath.slice(1), legacyCss);
   const built = new Set(pages.map((p) => p.route));
   const legacy = [];
   for (const f of (await walk(path.join(ROOT, 'legacy'))).filter((f) => f.endsWith('.html'))) {
     const rel = path.relative(path.join(ROOT, 'legacy'), f);
     const route = routeOf(rel);
     if (built.has(route)) continue; // rebuilt: the new page wins
-    let html = await fs.readFile(f, 'utf8');
+    let html = recolour(await fs.readFile(f, 'utf8')).replaceAll(LEGACY_CSS, legacyCssPath);
     const noindex = /name="robots" content="noindex/.test(html);
     if (!PRODUCTION && !noindex) html = html.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">');
     await write(fileOf(route), html);

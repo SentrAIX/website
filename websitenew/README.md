@@ -20,7 +20,7 @@ The build fails when a page breaks a rule below. Warnings are printed but do not
 | `src/assets/` | `site.css`, `site.js`, `analytics.js`; copied to `/assets/v2/` with a content hash in the name |
 | `src/redirects.txt` | Retired and renamed URLs. Never delete a line; add one whenever a URL changes |
 | `public/` | Copied as is: fonts, images, downloads, `.well-known` |
-| `legacy/` | Old-design pages, served until each is rebuilt in `src/pages`. A page in `src/pages` with the same URL replaces it |
+| `legacy/` | Old-design pages, served until each is rebuilt in `src/pages`. A page in `src/pages` with the same URL replaces it. The build recolours them to the brand palette (`LEGACY_PALETTE` in `build.mjs`) and hides the old ribbon; the files themselves are not changed |
 | `tools/og-image.html` | Source of the share image `public/assets/images/og-sentraix.png` (1200×630) |
 
 ## Adding or rebuilding a page
