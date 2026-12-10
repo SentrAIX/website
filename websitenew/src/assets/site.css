@@ -151,8 +151,8 @@ main:focus{outline:none}
 .steps .st.bad{background:#FDE3E6;color:var(--fail)}
 .steps .st.wait{background:var(--mist);color:var(--text-3)}
 .pcard.dark .steps .st.wait{background:#2A2A2A}
-.steps .note{margin-left:auto;font-size:12px;font-weight:700;color:var(--fail)}
-.steps .ok{margin-left:auto;font-size:12px;font-weight:700;color:var(--pass)}
+.steps .note{margin-left:auto;font-size:12px;font-weight:700;color:var(--fail);white-space:nowrap}
+.steps .ok{margin-left:auto;font-size:12px;font-weight:700;color:var(--pass);white-space:nowrap}
 .pcard.dark .steps .ok{color:#3DDC8E}
 .pcard.dark .steps .st{background:rgba(61,220,142,.14);color:#3DDC8E}
 .mock-foot{display:flex;gap:8px;margin-top:12px}
@@ -260,6 +260,24 @@ main:focus{outline:none}
 .status li{font-size:15px;color:var(--text-2);padding-left:16px;position:relative}
 .status li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:2px;background:var(--line-2)}
 
+/* plan cards */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.plan{display:flex;flex-direction:column}
+.plan .price{font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin:16px 0 4px}
+.plan .price s{font-size:18px;font-weight:600;color:var(--text-3);margin-right:6px}
+.plan .price small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--text-2)}
+.plan .checks{margin-top:20px;gap:10px}
+.plan .checks li{font-size:15px}
+.plan.hi{border:1px solid var(--ink)}
+.section.mist .plan.hi{border-color:var(--ink)}
+
+/* terminal */
+.term{background:#161616;border:1px solid #2A2A2A;border-radius:14px;padding:18px 20px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;line-height:1.7;color:#fff;overflow-x:auto}
+.term code{background:none;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.term .c{color:#8A8A84}
+.term .ok{color:#3DDC8E}
+.term .bad{color:#FF6B7D}
+
 /* CTA band */
 .cta{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(40px,6vw,72px);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;position:relative;overflow:hidden}
 .cta h2{color:#fff}
@@ -310,7 +328,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;b
   .nav-cta .signin{display:none}
   .hero-grid,.split,.pair,.deploy,.cta{grid-template-columns:1fr}
   .split.rev>:first-child{order:0}
-  .grid4,.princ{grid-template-columns:1fr 1fr}
+  .grid4,.princ,.plans{grid-template-columns:1fr 1fr}
   .grid3,.status{grid-template-columns:1fr}
   .flow,.flow-tags{grid-template-columns:repeat(3,1fr)}
   .flow li{padding-bottom:24px}
@@ -322,8 +340,9 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.9em;b
 @media (max-width:620px){
   body{font-size:16px}
   .nav-cta .btn{display:none}
-  .grid2,.grid4,.princ,.flow{grid-template-columns:1fr}
+  .grid2,.grid4,.princ,.flow,.plans{grid-template-columns:1fr}
   .pcard{padding:24px}
   .proof{flex-direction:column;align-items:flex-start}
   .logos{gap:22px}
+  .term{font-size:12px;padding:16px}
 }

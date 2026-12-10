@@ -8,7 +8,7 @@ One SentrAIx site with two products. Every URL that exists today keeps working: 
 |---|---|---|---|
 | `/` | Home: SentrAIx, TestAIx and AppAIx | **Rebuilt** | Done |
 | `/appaix` | AppAIx | **New** | Done |
-| `/product` | TestAIx | Old design | Rebuild: hero, how it works, capabilities, evidence, plans teaser |
+| `/product` | TestAIx | **Rebuilt** | Done (12-10). Old anchors `#overview`, `#how-it-works`, `#capabilities` kept |
 | `/product/integrations` | TestAIx integrations: CI/CD, CLI, Claude | Old design | Rebuild |
 | `/product/azure` | Azure deployment | Old design | Rebuild as SentrAIx-wide (TestAIx today, AppAIx next) |
 | `/product/governed-autonomy` | Governed autonomy | Old design | Rebuild as SentrAIx-wide: it is the rule behind both products |
@@ -38,4 +38,6 @@ One SentrAIx site with two products. Every URL that exists today keeps working: 
 ## Found while checking
 
 - `/.well-known/security.txt`: expiry moved to 2027-12-31 and `Policy:` to `/security` (12-10, live and new). Renew it again before December 2027.
+- Free plan wording differs: `site.mjs` and the home page say "Free forever", the old pricing page says "Free trial". `/product` says "Free plan" until you pick one; fix it on all pages when `/pricing` is rebuilt.
+- The cookie banner (`src/assets/analytics.js`) used the old navy colours; restyled to Ink on 12-10.
 - Fonts are TTF (about 90 KB each). WOFF2 would be about half that; worth doing before go-live.

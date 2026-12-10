@@ -42,10 +42,10 @@
     b.id = 'sx-consent';
     b.setAttribute('role', 'region');
     b.setAttribute('aria-label', 'Cookie choice');
-    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:640px;margin:0 auto;background:#fff;border:1px solid #D6D3CB;border-radius:8px;box-shadow:0 16px 32px -20px rgba(30,41,59,.45);padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;font:500 15px/1.45 Manrope,ui-sans-serif,system-ui,sans-serif;color:#1E1E1E';
+    b.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:640px;margin:0 auto;background:#fff;border:1px solid #E2E2DC;border-radius:14px;box-shadow:0 24px 60px -20px rgba(10,10,10,.25);padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;font:500 15px/1.45 Manrope,ui-sans-serif,system-ui,sans-serif;color:#0A0A0A';
     b.innerHTML = '<p style="margin:0;flex:1 1 260px">We use Google Analytics cookies to see how visitors find and use this site, including aggregated demographics. <a href="/privacy" style="color:inherit">Privacy</a></p>' +
-      '<span style="display:flex;gap:10px"><button type="button" data-v="denied" style="min-height:38px;padding:0 16px;border-radius:5px;border:1px solid #C9C6BE;background:#fff;color:#1E1E1E;font:inherit;cursor:pointer">Decline</button>' +
-      '<button type="button" data-v="granted" style="min-height:38px;padding:0 16px;border-radius:5px;border:1px solid #1E293B;background:#1E293B;color:#fff;font:inherit;cursor:pointer">Accept</button></span>';
+      '<span style="display:flex;gap:10px"><button type="button" data-v="denied" style="min-height:40px;padding:0 16px;border-radius:9px;border:1px solid #D2D2CB;background:#fff;color:#0A0A0A;font:inherit;font-weight:700;cursor:pointer">Decline</button>' +
+      '<button type="button" data-v="granted" style="min-height:40px;padding:0 16px;border-radius:9px;border:1px solid #0A0A0A;background:#0A0A0A;color:#fff;font:inherit;font-weight:700;cursor:pointer">Accept</button></span>';
     b.addEventListener('click', function (e) {
       var v = e.target && e.target.getAttribute && e.target.getAttribute('data-v');
       if (v) choose(v);
