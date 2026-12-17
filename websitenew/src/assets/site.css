@@ -19,6 +19,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84p
 body{margin:0;background:var(--white);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img,svg{max-width:100%;display:block}
 a{color:inherit}
+button,input,select,textarea{font-family:inherit}
 p,h1,h2,h3,h4,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
 h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;color:var(--ink)}

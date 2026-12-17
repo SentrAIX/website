@@ -13,7 +13,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { site, legacyLastmod } from './src/site.mjs';
-import { render } from './src/layout.mjs';
+import { render, header, siteFooter } from './src/layout.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
@@ -58,6 +58,67 @@ function recolour(text) {
       return to ? m.replace(/\(\s*\d+\s*,\s*\d+\s*,\s*\d+/, '(' + to) : m;
     });
 }
+
+// Old-design pages get the new header and footer, so the menu, Sign in and footer are the same on every page.
+// Both designs use the same class names (site-header, nav-trigger, menu, foot...), so the old stylesheet and each
+// page's inline <style> lose their rules for those parts, and every old page loads shell.<hash>.css last: the new
+// rules, with the new variables and the shared parts (wrap, btn, chip) scoped to the header and footer.
+// The old script still runs the menu: it uses the same ids and classes.
+const SHELL = /\.(?:site-header|site-footer|nav|nav-items|nav-group|nav-trigger|nav-cta|menu|menu-btn|menu-foot|brand|signin|foot|foot-bottom|fbrand|foot-h|flogo|fli|socials|skip|mcol|mh)(?![\w-])/; // not .dico: old page bodies draw icons with it
+const SHELL_SHARED = /^(?:\.wrap|\.btn(?:\.sm)?(?::hover)?|\.btn svg|\.chip(?:\.\w+)?(?: i)?)$/;
+// Top-level CSS blocks: { sel, body } for a rule, { at, inner } for an @media block (one level deep is enough here).
+function cssBlocks(css) {
+  const out = [];
+  let i = 0;
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  while (i < css.length) {
+    const open = css.indexOf('{', i);
+    if (open < 0) break;
+    const head = css.slice(i, open).trim();
+    let depth = 1, j = open + 1;
+    while (j < css.length && depth) { if (css[j] === '{') depth++; else if (css[j] === '}') depth--; j++; }
+    const inside = css.slice(open + 1, j - 1);
+    if (head.startsWith('@media')) out.push({ at: head, inner: cssBlocks(inside) });
+    else out.push({ sel: head, body: inside });
+    i = j;
+  }
+  return out;
+}
+const cssText = (blocks) => blocks.map((b) => (b.at ? (b.inner.length ? `${b.at}{\n${cssText(b.inner)}}` : '') : `${b.sel}{${b.body}}`)).filter(Boolean).join('\n') + '\n';
+// The old stylesheet without its header and footer rules.
+function withoutShell(blocks) {
+  return blocks.map((b) => {
+    if (b.at) return { at: b.at, inner: withoutShell(b.inner) };
+    if (b.sel.startsWith('@')) return b;
+    const keep = b.sel.split(',').map((s) => s.trim()).filter((s) => !SHELL.test(s));
+    return keep.length ? { sel: keep.join(','), body: b.body } : null;
+  }).filter(Boolean);
+}
+// The new stylesheet's header and footer rules, ready to sit after the old stylesheet.
+function shellOnly(blocks) {
+  return blocks.map((b) => {
+    if (b.at) return b.at.startsWith('@media') ? { at: b.at, inner: shellOnly(b.inner) } : null;
+    if (b.sel === ':root') return { sel: '.site-header,.site-footer,.skip', body: b.body + ';font-family:var(--font);font-size:17px;line-height:1.6;color:var(--text);text-align:left;-webkit-font-smoothing:antialiased' };
+    const sels = b.sel.split(',').map((s) => s.trim()).flatMap((s) => {
+      if (SHELL.test(s)) return [s];
+      if (SHELL_SHARED.test(s)) return [`.site-header ${s}`, `.site-footer ${s}`];
+      return [];
+    });
+    return sels.length ? { sel: sels.join(','), body: b.body } : null;
+  }).filter(Boolean);
+}
+const SHELL_RESET = `.site-header *,.site-footer *{box-sizing:border-box}
+.site-header p,.site-footer p,.site-header b{margin:0}
+.site-header img,.site-header svg,.site-footer img,.site-footer svg{max-width:100%;display:block}
+.site-header a,.site-footer a{color:inherit}
+.site-header button{font-family:inherit}
+.site-header :focus-visible,.site-footer :focus-visible{outline:2px solid #0A0A0A;outline-offset:3px;border-radius:4px}
+`;
+const SHELL_MENUS = `(function(){var t=[].slice.call(document.querySelectorAll('.nav-trigger'));function c(x){t.forEach(function(b){if(b!==x){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true}})}t.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var o=b.getAttribute('aria-expanded')==='true';c(b);b.setAttribute('aria-expanded',String(!o));document.getElementById(b.getAttribute('aria-controls')).hidden=o})});document.addEventListener('click',function(e){if(!e.target.closest('.nav-group'))c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();`;
+// Which menu item an old-design page sits under.
+const sectionOf = (route) => (/^\/(product|security|appaix|solutions|use-cases)/.test(route) ? 'products'
+  : /^\/(company|case-studies)/.test(route) ? 'company'
+  : /^\/(pricing|resources|contact)/.test(route) ? route.split('/')[1] : '');
 
 const errors = [];
 const warnings = [];
@@ -171,10 +232,14 @@ async function build() {
     await write(fileOf(page.route), render(page, crumbs, ctx));
   }
 
-  // 4. old-design pages, until each is rebuilt in src/pages: recoloured to the brand palette, ribbon removed
-  const legacyCss = recolour(await fs.readFile(path.join(ROOT, 'public', LEGACY_CSS), 'utf8')) + '\n.ribbon{display:none}\n';
+  // 4. old-design pages, until each is rebuilt in src/pages: recoloured to the brand palette, and the new header and
+  //    footer in place of the old header, footer, skip link and announcement ribbon
+  const legacyCss = cssText(withoutShell(cssBlocks(recolour(await fs.readFile(path.join(ROOT, 'public', LEGACY_CSS), 'utf8')))));
   const legacyCssPath = `/assets/v2/legacy.${hash(legacyCss)}.css`;
   await write(legacyCssPath.slice(1), legacyCss);
+  const shellCss = SHELL_RESET + cssText(shellOnly(cssBlocks(await fs.readFile(path.join(SRC, 'assets', 'site.css'), 'utf8'))));
+  const shellCssPath = `/assets/v2/shell.${hash(shellCss)}.css`;
+  await write(shellCssPath.slice(1), shellCss);
   for (const js of (await walk(path.join(ROOT, 'public', 'assets', 'js'))).filter((f) => f.endsWith('.js'))) {
     await write(posix(path.relative(path.join(ROOT, 'public'), js)), localScriptLinks(await fs.readFile(js, 'utf8')));
   }
@@ -185,6 +250,25 @@ async function build() {
     const route = routeOf(rel);
     if (built.has(route)) continue; // rebuilt: the new page wins
     let html = localLinks(recolour(await fs.readFile(f, 'utf8')).replaceAll(LEGACY_CSS, legacyCssPath));
+    html = html.replace(/<a class="skip"[^>]*>[^<]*<\/a>\s*/, '').replace(/<div class="ribbon">[\s\S]*?<\/div>\s*/, '')
+      .replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, css, b) => a + cssText(withoutShell(cssBlocks(css))) + b)
+      .replace('</head>', `<link rel="stylesheet" href="${shellCssPath}">\n</head>`);
+    // A page without the old site script (pricing) has nothing to open the menus: add just that.
+    if (!/<script src="\/assets\/js\/site\./.test(html)) html = html.replace('</body>', `<script>${SHELL_MENUS}</script>\n</body>`);
+    // Same rule as the new pages: our own pages and the TestAIx app open in the same tab, other sites in a new one.
+    // A link to the page itself in a new tab ("Read the full privacy policy" on /privacy) only reopened the page: text.
+    html = html.replace(new RegExp(`<a\\b[^>]*\\shref="${route.replace(/[/-]/g, '\\$&')}"[^>]*\\starget="_blank"[^>]*>([^<]*)</a>`, 'g'), '$1')
+      .replace(/(<a\b[^>]*\shref="https:\/\/app\.testaix\.sentraix\.com[^"]*")\s+target="_blank"/g, '$1');
+    // Positions last: every change above moves them.
+    const h0 = html.indexOf('<header class="site-header"');
+    const h1 = html.indexOf('</header>', h0);
+    const f0 = html.indexOf('<footer class="site-footer"');
+    const f1 = html.indexOf('</footer>', f0);
+    if (h0 < 0 || h1 < 0 || f0 < 0 || f1 < 0) err(route, 'old-design page without the expected header and footer');
+    else {
+      html = html.slice(0, h0) + header({ route, section: sectionOf(route) }) + html.slice(h1 + 9, f0)
+        + siteFooter(ctx) + html.slice(f1 + 9);
+    }
     const noindex = /name="robots" content="noindex/.test(html);
     if (!PRODUCTION && !noindex) html = html.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">');
     await write(fileOf(route), html);

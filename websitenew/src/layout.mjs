@@ -84,7 +84,8 @@ ${ctx.production ? `<script src="${ctx.asset('analytics.js')}" defer></script>\n
 }
 
 // ---------- header ----------
-function header(page) {
+// Also put on the old-design pages by build.mjs, so the menu is the same on every page.
+export function header(page) {
   const items = nav.map((n) => {
     const current = page.section === n.id ? ' aria-current="page"' : '';
     if (n.href) return `<a href="${n.href}"${current}>${esc(n.label)}</a>`;
@@ -122,7 +123,8 @@ function breadcrumbs(crumbs) {
 }
 
 // ---------- footer ----------
-function foot(ctx) {
+// Also put on the old-design pages by build.mjs. Keep id="year": the old pages' script writes the year into it.
+export function siteFooter(ctx) {
   const cols = footer.map((c) => `<div><p class="foot-h">${esc(c.title)}</p>${c.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div>`).join('\n    ');
   return `<footer class="site-footer"><div class="wrap">
   <div class="foot">
@@ -130,16 +132,20 @@ function foot(ctx) {
       <img src="/assets/images/sentraix-logo.svg" alt="SentrAIx" width="112" height="32" loading="lazy">
       <p>${esc(site.tagline)}</p>
       <div class="socials">
-        <a href="https://www.linkedin.com/company/sentraix/" rel="noopener" aria-label="SentrAIx on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-        <a href="https://twitter.com/SentrAIx" rel="noopener" aria-label="SentrAIx on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-        <a href="https://www.youtube.com/@SentrAIxllc" rel="noopener" aria-label="SentrAIx on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a>
+        <a href="https://www.linkedin.com/company/sentraix/" target="_blank" rel="noopener" aria-label="SentrAIx on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="https://twitter.com/SentrAIx" target="_blank" rel="noopener" aria-label="SentrAIx on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+        <a href="https://www.youtube.com/@SentrAIxllc" target="_blank" rel="noopener" aria-label="SentrAIx on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a>
       </div>
     </div>
     ${cols}
   </div>
-  <div class="foot-bottom"><span>&copy; ${ctx.year} SentrAIx, Aurora, Illinois. U.S. patent pending.</span>
+  <div class="foot-bottom"><span>&copy; <span id="year">${ctx.year}</span> SentrAIx, Aurora, Illinois. U.S. patent pending.</span>
     <nav aria-label="Legal">${legal.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</nav></div>
-</div></footer>
+</div></footer>`;
+}
+
+function foot(ctx) {
+  return `${siteFooter(ctx)}
 <script src="${ctx.asset('site.js')}" defer></script>
 </body>
 </html>
