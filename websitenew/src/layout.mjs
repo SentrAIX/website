@@ -89,7 +89,16 @@ export function header(page) {
   const items = nav.map((n) => {
     const current = page.section === n.id ? ' aria-current="page"' : '';
     if (n.href) return `<a href="${n.href}"${current}>${esc(n.label)}</a>`;
-    const links = n.items.map((it) => `<a href="${it.href}"${it.href === page.route ? ' aria-current="page"' : ''}><b>${esc(it.title)}${it.chip ? ` <span class="chip ${it.chip[0]}"><i></i>${esc(it.chip[1])}</span>` : ''}</b><span>${esc(it.text)}</span></a>`).join('\n          ');
+    const card = (it) => `<a href="${it.href}"${it.href === page.route ? ' aria-current="page"' : ''}><b>${esc(it.title)}${it.chip ? ` <span class="chip ${it.chip[0]}"><i></i>${esc(it.chip[1])}</span>` : ''}</b><span>${esc(it.text)}</span></a>`;
+    let links;
+    if (n.columns) {
+      // one column per product: the product card, then links into its page
+      links = n.columns.map((c) => `<div class="menu-col">${card(c)}<div class="menu-sub">${c.links.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div></div>`).join('\n          ');
+    } else if (n.groups) {
+      links = n.groups.map((g) => `<div class="menu-col"><p class="menu-label">${esc(g.label)}</p>${g.items.map(card).join('')}</div>`).join('\n          ');
+    } else {
+      links = n.items.map(card).join('\n          ');
+    }
     const foot = n.foot ? `\n          <div class="menu-foot">${n.foot.map((f) => `<a href="${f.href}">${esc(f.label)}</a>`).join('')}</div>` : '';
     return `<div class="nav-group">
         <button class="nav-trigger" type="button" aria-expanded="false" aria-controls="m-${n.id}"${page.section === n.id ? ' data-current' : ''}>${esc(n.label)} ${chev}</button>

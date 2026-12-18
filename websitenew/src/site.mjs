@@ -23,39 +23,72 @@ export const site = {
 };
 
 // Main navigation. "section" ties a page (front matter "section:") to the item it highlights.
+// A menu has "items" (one card per link) or "columns" (one per product: a card for the product page, then links into it).
+// "label" puts a small heading over a menu's items.
 export const nav = [
   {
     label: 'Products', id: 'products', wide: true,
-    items: [
-      { href: '/product', title: 'TestAIx', chip: ['live', 'Live'], text: 'AI testing for web apps. Walks your customer journeys before every release and brings the evidence.' },
-      { href: '/appaix', title: 'AppAIx', chip: ['soon', 'In development'], text: 'Describe the business app you need. AI builds it, and a person approves it.' },
+    columns: [
+      {
+        href: '/testaix', title: 'TestAIx', chip: ['live', 'Live'], text: 'AI testing for web apps. Walks your customer journeys before every release and brings the evidence.',
+        links: [
+          ['/testaix#how-it-works', 'How it works'],
+          ['/testaix#probe', 'Probe'],
+          ['/testaix/integrations', 'Integrations'],
+          ['/testaix/azure', 'Azure deployment'],
+          ['/testaix/governed-autonomy', 'Governed autonomy'],
+          ['/pricing', 'Plans'],
+        ],
+      },
+      {
+        href: '/appaix', title: 'AppAIx', chip: ['soon', 'In development'], text: 'Describe the business app you need. AI builds it, and a person approves it.',
+        links: [
+          ['/appaix#how', 'How it works'],
+          ['/appaix#integrations', 'Integrations'],
+          ['/appaix#partners', 'Design partners'],
+        ],
+      },
     ],
-    foot: [
-      { href: '/pricing', label: 'TestAIx plans' },
-      { href: '/product/azure', label: 'Azure deployment' },
-      { href: '/product/governed-autonomy', label: 'Governed autonomy' },
-      { href: '/security', label: 'Security' },
+  },
+  {
+    label: 'Teams', id: 'teams', wide: true,
+    groups: [
+      { label: 'TestAIx by team', items: [
+        { href: '/solutions/engineering', title: 'Engineering', text: 'Merge and still sleep well' },
+        { href: '/solutions/qa', title: 'QA and test', text: 'More time for real testing' },
+        { href: '/use-cases#everyone', title: 'Everyone else', text: 'Product, support, security, leadership' },
+      ] },
+      { label: 'TestAIx by industry', items: [
+        { href: '/solutions/b2b-saas', title: 'B2B SaaS', text: 'Signup to paid to permissions' },
+      ] },
+    ],
+  },
+  {
+    label: 'Resources', id: 'resources',
+    items: [
+      { href: '/resources', title: 'Blog', text: 'Notes on release decisions' },
+      { href: '/faq', title: 'QnA', text: 'Questions teams ask us' },
+      { href: '/case-studies', title: 'Customers', text: 'Teams already working with us' },
     ],
   },
   {
     label: 'Company', id: 'company',
     items: [
       { href: '/company', title: 'About SentrAIx', text: 'Why we build AI that keeps people in charge' },
-      { href: '/case-studies', title: 'Customers', text: 'Teams already working with us' },
       { href: '/company/partners', title: 'Partners', text: 'Marketplace and delivery partners' },
       { href: '/company/join-the-team', title: 'Careers', text: 'Work with us' },
+      { href: '/security', title: 'Security', text: 'Where we stand today' },
+      { href: '/contact', title: 'Contact', text: 'Talk to us' },
     ],
   },
   { label: 'Pricing', href: '/pricing', id: 'pricing' },
-  { label: 'Blog', href: '/resources', id: 'resources' },
-  { label: 'Contact', href: '/contact', id: 'contact' },
 ];
 
 export const footer = [
-  { title: 'Products', links: [['/product', 'TestAIx'], ['/appaix', 'AppAIx'], ['/pricing', 'TestAIx plans'], ['/product/integrations', 'Integrations']] },
-  { title: 'Trust', links: [['/product/governed-autonomy', 'Governed autonomy'], ['/product/azure', 'Azure deployment'], ['/security', 'Security'], ['/disclaimer', 'Responsible use']] },
-  { title: 'Company', links: [['/company', 'About'], ['/case-studies', 'Customers'], ['/company/partners', 'Partners'], ['/company/join-the-team', 'Careers']] },
-  { title: 'Learn', links: [['/resources', 'Blog'], ['/faq', 'QnA'], ['/contact', 'Contact']] },
+  { title: 'Products', links: [['/testaix', 'TestAIx'], ['/testaix/integrations', 'TestAIx integrations'], ['/testaix/azure', 'TestAIx on Azure'], ['/pricing', 'TestAIx plans'], ['/appaix', 'AppAIx'], ['/appaix#partners', 'AppAIx design partners']] },
+  { title: 'Teams', links: [['/solutions/engineering', 'Engineering'], ['/solutions/qa', 'QA and test'], ['/solutions/b2b-saas', 'B2B SaaS'], ['/use-cases', 'All teams']] },
+  { title: 'Resources', links: [['/resources', 'Blog'], ['/faq', 'QnA'], ['/case-studies', 'Customers']] },
+  { title: 'Company', links: [['/company', 'About'], ['/company/partners', 'Partners'], ['/company/join-the-team', 'Careers'], ['/security', 'Security'], ['/disclaimer', 'Responsible use'], ['/contact', 'Contact']] },
 ];
 
 export const legal = [['/privacy', 'Privacy'], ['/terms', 'Terms']];
@@ -66,7 +99,7 @@ export const products = {
     '@type': 'SoftwareApplication',
     '@id': 'https://sentraix.com/#testaix',
     name: 'TestAIx',
-    url: 'https://sentraix.com/product',
+    url: 'https://sentraix.com/testaix',
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Web',
     description: 'TestAIx uses governed autonomous AI agents to discover real application workflows, generate end-to-end test cases, execute them, and adapt as applications evolve.',

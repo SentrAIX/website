@@ -12,14 +12,13 @@
 /blogs /resources 301!
 /blogs/:slug /resources/:slug 301!
 /resources/b2b-saas-testing /resources/b2b-saas-end-to-end-testing 301!
-/testaix /product 301!
-/how-it-works /product 301!
-/capabilities /product 301!
-/product/workflow-discovery /product 301!
-/product/release-evidence /product 301!
-/product/governance /product/governed-autonomy 301!
-/governed-autonomy /product/governed-autonomy 301!
-/azure /product/azure 301!
+/how-it-works /testaix 301!
+/capabilities /testaix 301!
+/product/workflow-discovery /testaix 301!
+/product/release-evidence /testaix 301!
+/product/governance /testaix/governed-autonomy 301!
+/governed-autonomy /testaix/governed-autonomy 301!
+/azure /testaix/azure 301!
 /partners /company/partners 301!
 /careers /company/join-the-team 301!
 /compare /resources 301!
@@ -27,3 +26,13 @@
 /governed-autonomous-testing /resources/governed-autonomous-testing 301!
 /validate-ai-generated-code /resources/validate-ai-generated-code 301!
 /b2b-saas-end-to-end-testing /resources/b2b-saas-end-to-end-testing 301!
+
+# TestAIx moved from /product to /testaix (2026-12-18). Until then /testaix redirected to /product; that line is gone because /testaix is now the page.
+/product /testaix 301!
+/product.html /testaix 301!
+/product/integrations /testaix/integrations 301!
+/product/integrations.html /testaix/integrations 301!
+/product/azure /testaix/azure 301!
+/product/azure.html /testaix/azure 301!
+/product/governed-autonomy /testaix/governed-autonomy 301!
+/product/governed-autonomy.html /testaix/governed-autonomy 301!

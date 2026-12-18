@@ -116,9 +116,11 @@ const SHELL_RESET = `.site-header *,.site-footer *{box-sizing:border-box}
 `;
 const SHELL_MENUS = `(function(){var t=[].slice.call(document.querySelectorAll('.nav-trigger'));function c(x){t.forEach(function(b){if(b!==x){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true}})}t.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var o=b.getAttribute('aria-expanded')==='true';c(b);b.setAttribute('aria-expanded',String(!o));document.getElementById(b.getAttribute('aria-controls')).hidden=o})});document.addEventListener('click',function(e){if(!e.target.closest('.nav-group'))c()});document.addEventListener('keydown',function(e){if(e.key==='Escape')c()})})();`;
 // Which menu item an old-design page sits under.
-const sectionOf = (route) => (/^\/(product|security|appaix|solutions|use-cases)/.test(route) ? 'products'
-  : /^\/(company|case-studies)/.test(route) ? 'company'
-  : /^\/(pricing|resources|contact)/.test(route) ? route.split('/')[1] : '');
+const sectionOf = (route) => (/^\/(testaix|appaix)/.test(route) ? 'products'
+  : /^\/(solutions|use-cases)/.test(route) ? 'teams'
+  : /^\/(resources|faq|case-studies)/.test(route) ? 'resources'
+  : /^\/(company|security|contact)/.test(route) ? 'company'
+  : /^\/pricing/.test(route) ? 'pricing' : '');
 
 const errors = [];
 const warnings = [];
