@@ -33,7 +33,8 @@ export const nav = [
         href: '/testaix', title: 'TestAIx', chip: ['live', 'Live'], text: 'AI testing for web apps. Walks your customer journeys before every release and brings the evidence.',
         links: [
           ['/testaix#how-it-works', 'How it works'],
-          ['/testaix#probe', 'Probe'],
+          ['/testaix/probe', 'Probe'],
+          ['/testaix/evidence-pack', 'Sample evidence pack'],
           ['/testaix/integrations', 'Integrations'],
           ['/testaix/azure', 'Azure deployment'],
           ['/testaix/governed-autonomy', 'Governed autonomy'],
@@ -45,6 +46,7 @@ export const nav = [
         links: [
           ['/appaix#how', 'How it works'],
           ['/appaix#integrations', 'Integrations'],
+          ['/appaix/solutions', 'Solutions by team'],
           ['/appaix#partners', 'Design partners'],
         ],
       },
@@ -61,6 +63,11 @@ export const nav = [
       { label: 'TestAIx by industry', items: [
         { href: '/solutions/b2b-saas', title: 'B2B SaaS', text: 'Signup to paid to permissions' },
       ] },
+      { label: 'AppAIx by team', items: [
+        { href: '/appaix/solutions/operations', title: 'Operations', text: 'Internal tools without the queue' },
+        { href: '/appaix/solutions/finance', title: 'Finance', text: 'Approvals, trackers and reports' },
+        { href: '/appaix/solutions/it', title: 'IT and platform', text: 'Say yes to internal apps, safely' },
+      ] },
     ],
   },
   {
@@ -69,6 +76,9 @@ export const nav = [
       { href: '/resources', title: 'Blog', text: 'Notes on release decisions' },
       { href: '/faq', title: 'QnA', text: 'Questions teams ask us' },
       { href: '/case-studies', title: 'Customers', text: 'Teams already working with us' },
+      { href: '/tools', title: 'Free tools', text: 'Scorecards, checklists, calculators' },
+      { href: '/resources/release-day-bugs', title: 'Bug library', text: '12 bugs unit tests miss' },
+      { href: '/croaky', title: 'Meet Captain Croak', text: 'The bug-eating frog in TestAIx' },
     ],
   },
   {
@@ -85,9 +95,9 @@ export const nav = [
 ];
 
 export const footer = [
-  { title: 'Products', links: [['/testaix', 'TestAIx'], ['/testaix/integrations', 'TestAIx integrations'], ['/testaix/azure', 'TestAIx on Azure'], ['/pricing', 'TestAIx plans'], ['/appaix', 'AppAIx'], ['/appaix#partners', 'AppAIx design partners']] },
-  { title: 'Teams', links: [['/solutions/engineering', 'Engineering'], ['/solutions/qa', 'QA and test'], ['/solutions/b2b-saas', 'B2B SaaS'], ['/use-cases', 'All teams']] },
-  { title: 'Resources', links: [['/resources', 'Blog'], ['/faq', 'QnA'], ['/case-studies', 'Customers']] },
+  { title: 'Products', links: [['/testaix', 'TestAIx'], ['/testaix/integrations', 'TestAIx integrations'], ['/testaix/azure', 'TestAIx on Azure'], ['/pricing', 'TestAIx plans'], ['/testaix/probe', 'Probe'], ['/testaix/evidence-pack', 'Sample evidence pack'], ['/testaix/journey-check', 'Journey Check'], ['/testaix/vs-playwright', 'TestAIx vs Playwright'], ['/testaix/vs-qa-contractor', 'TestAIx vs a QA contractor'], ['/appaix', 'AppAIx'], ['/appaix/solutions', 'AppAIx solutions'], ['/appaix#partners', 'AppAIx design partners']] },
+  { title: 'Teams', links: [['/solutions/engineering', 'Engineering'], ['/solutions/qa', 'QA and test'], ['/solutions/b2b-saas', 'B2B SaaS'], ['/use-cases', 'All teams'], ['/appaix/solutions/operations', 'AppAIx for operations'], ['/appaix/solutions/finance', 'AppAIx for finance'], ['/appaix/solutions/it', 'AppAIx for IT']] },
+  { title: 'Resources', links: [['/resources', 'Blog'], ['/faq', 'QnA'], ['/case-studies', 'Customers'], ['/tools', 'Free tools'], ['/resources/release-day-bugs', 'Bug library'], ['/tools/qa-cost-calculator', 'QA cost calculator'], ['/croaky', 'Meet Captain Croak']] },
   { title: 'Company', links: [['/company', 'About'], ['/company/partners', 'Partners'], ['/company/join-the-team', 'Careers'], ['/security', 'Security'], ['/disclaimer', 'Responsible use'], ['/contact', 'Contact']] },
 ];
 

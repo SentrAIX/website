@@ -1,0 +1,145 @@
+---
+title: Probe | TestAIx tries to break your app first | SentrAIx
+description: Probe uses your web app like a determined tester, checks what happens after each action, rechecks its own findings and brings steps and video for each issue.
+name: Probe
+section: products
+updated: 2026-12-18
+schema: testaix
+breadcrumbs: true
+cta: /disclaimer | Start testing free
+---
+  <!-- Hero -->
+  <section class="hero" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow signal">TestAIx · Probe</span>
+      <h1 class="display" style="font-size:clamp(42px,5.4vw,72px)">It tries to break your app <span class="mark">before your customers do.</span></h1>
+      <p class="lead">Tests check what you expect to happen. Probe looks for what nobody thought to check. It uses your app like a determined tester, then reports what went wrong with the steps to see it yourself.</p>
+      <div class="actions"><a class="btn" href="/disclaimer">Start testing free</a><a class="btn ghost" href="#finding">See a sample finding</a></div>
+    </div>
+    <div class="rv">
+      <div class="pack">
+        <div class="pack-h"><b>New invoice</b><span class="chip soon"><i></i>Probe at work</span></div>
+        <div class="pack-rows">
+          <div><span>Customer</span><span>Acme Ltd</span></div>
+          <div><span>Due date</span><span>31/02/2027 <small style="color:var(--text-3)">· 31 February?</small></span></div>
+          <div><span>Note</span><span>aaaaaaaaaaaaaaaaaaaaaaaa… <small style="color:var(--text-3)">· very long text</small></span></div>
+          <div><span>Save</span><span>Clicked twice</span></div>
+          <div><span>Seen</span><span style="color:var(--fail)">2 invoices created</span></div>
+        </div>
+        <p class="caption">Illustrative example.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Tests vs Probe -->
+  <section class="section mist"><div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Two different jobs</span>
+      <h2 class="h1" style="margin-top:16px">Your tests and Probe look for different things.</h2>
+      <p class="lead">Your test suite proves the journeys you planned still work. Probe goes looking for the ones nobody planned, the way a curious customer would.</p>
+    </div>
+    <div class="grid2">
+      <div class="card rv">
+        <h3 class="h3">Your tests</h3>
+        <p class="body">Follow the path you wrote down.</p>
+        <ul class="checks">
+          <li><span>Sign up with a valid email</span></li>
+          <li><span>Create an invoice</span></li>
+          <li><span>Save it once</span></li>
+          <li><span>Check it appears</span></li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <h3 class="h3">Probe</h3>
+        <p class="body">Tries what people actually do: empty fields, odd dates, very long text, saving twice, cancelling halfway, the back button in the middle of a flow.</p>
+        <p class="body" style="margin-top:16px">Then it checks: did the save stick, does the total match, did only the right record change?</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- How it works -->
+  <section class="section"><div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">How Probe works</span>
+      <h2 class="h1" style="margin-top:16px">Six habits of a good exploratory tester.</h2>
+      <p class="lead">Run on every release you point it at.</p>
+    </div>
+    <div class="grid3">
+      <div class="card rv"><h3 class="h3">Goes beyond the happy path</h3><p class="body">Empty fields, odd dates, very long text, saving twice, cancelling halfway. The things real people do and test plans leave out.</p></div>
+      <div class="card rv"><h3 class="h3">Checks what happens next</h3><p class="body">After each action it looks again. Did the save stick? Does the total match? Did only the right record change?</p></div>
+      <div class="card rv"><h3 class="h3">Checks its own findings</h3><p class="body">It tries each issue again to filter out false alarms, so your team spends less time on noise.</p></div>
+      <div class="card rv"><h3 class="h3">Shows you the issue</h3><p class="body">Each issue comes with steps to reproduce and a severity, and a video where one was recorded.</p></div>
+      <div class="card rv"><h3 class="h3">Stays inside your rules</h3><p class="body">It only goes where you point it, and follows the notes you give it about how the app is meant to behave.</p></div>
+      <div class="card rv"><h3 class="h3">Tidies up after itself</h3><p class="body">It names the records it creates and removes them afterwards, where your app allows it.</p></div>
+    </div>
+  </div></section>
+
+  <!-- Finding -->
+  <section class="section mist" id="finding"><div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <span class="eyebrow">What a finding looks like</span>
+        <h2 class="h1" style="margin-top:16px">One issue, with everything you need to check it.</h2>
+        <p class="lead">Every finding says what Probe did, what should have happened and what it saw instead. Your team opens the evidence, then decides.</p>
+        <ul class="checks">
+          <li><span><b>Recheck after a fix.</b> Select the issues you fixed and Probe checks them again, with a video of the check. Fixed issues close; the rest stay open with what it saw.</span></li>
+          <li><span><b>Your team decides</b> what is a bug and what is by design.</span></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <div class="pack">
+          <div class="pack-h"><b>Issue found · Invoices</b><span class="chip soon"><i></i>Medium</span></div>
+          <div class="pack-rows">
+            <div><span>What it did</span><span>Deleted one line, then reloaded</span></div>
+            <div><span>Expected</span><span>The total goes down</span></div>
+            <div><span>Seen</span><span style="color:var(--fail)">The old total is still there</span></div>
+            <div><span>Checked again</span><span>Reproduced</span></div>
+            <div><span>Evidence</span><span>Steps to reproduce · video</span></div>
+          </div>
+          <p class="caption">Illustrative example.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Proof -->
+  <section class="section"><div class="wrap">
+    <div class="split">
+      <div class="rv">
+        <span class="eyebrow">Why it helps</span>
+        <h2 class="h1" style="margin-top:16px">11 of 15 findings held up for one customer's team.</h2>
+        <p class="lead">The ones that didn't were quick to dismiss, because each came with the steps and the evidence. Less time arguing about whether a bug is real, more time fixing the ones that are.</p>
+      </div>
+      <figure class="rv" style="margin:0;padding-left:20px;border-left:3px solid var(--signal)">
+        <blockquote style="margin:0;font-size:clamp(20px,2vw,26px);line-height:1.45;font-weight:600">“The probe was useful. We went through its 15 findings: 11 held up, and we're fixing those now.”</blockquote>
+        <figcaption class="small" style="margin-top:10px">A TestAIx customer</figcaption>
+      </figure>
+    </div>
+  </div></section>
+
+  <!-- Questions -->
+  <section class="section mist"><div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Questions about Probe</span>
+      <h2 class="h1" style="margin-top:16px">What teams ask first.</h2>
+    </div>
+    <div class="qas rv">
+      <details class="qa"><summary>Is Probe a separate product?</summary><div>No. Probe is part of TestAIx. It works on the applications you have already set up, with the same test accounts and rules.</div></details>
+      <details class="qa"><summary>How is it different from my test suite?</summary><div>Your tests check the journeys you planned. Probe looks for the ones nobody planned: odd input, repeated clicks, half-finished flows, and whether the data is right afterwards. Keep both.</div></details>
+      <details class="qa"><summary>Can I control where it goes?</summary><div>Yes. Point it at one area of your app, and tell it which behaviour is intended so it doesn't report it.</div></details>
+      <details class="qa"><summary>Will it leave junk data behind?</summary><div>It names the records it creates and removes them afterwards, where your app allows it. Use a staging environment and test accounts, as with any TestAIx run.</div></details>
+      <details class="qa"><summary>Does it decide what is a bug?</summary><div>No. It reports what it saw, with the evidence. Your team decides what is a bug and what is by design.</div></details>
+      <details class="qa"><summary>How many false alarms should I expect?</summary><div>Probe tries each issue again before reporting it, to filter out noise. For one customer, 11 of 15 findings held up, and the other four were quick to dismiss.</div></details>
+    </div>
+  </div></section>
+
+  <!-- CTA -->
+  <section class="section"><div class="wrap">
+    <div class="cta rv">
+      <div>
+        <h2 class="h1">Point Probe at the screen that scares you most.</h2>
+        <p class="lead">Book a demo to see Probe on your own app, or start TestAIx on the Free plan: two applications and 50 test case executions, no card.</p>
+      </div>
+      <div class="actions"><a class="btn light" href="/contact">Book a demo</a><a class="btn ghost-light" href="/disclaimer">Start testing free</a></div>
+    </div>
+  </div></section>

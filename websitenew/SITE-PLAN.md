@@ -34,7 +34,7 @@ One SentrAIx site with two products. Every URL that exists today keeps working: 
 ## Decisions for you
 
 1. ~~TestAIx URL~~: decided 12-18, TestAIx lives at `/testaix`; every `/product` URL answers 301.
-2. **Legal pages.** Privacy, Terms and Responsible use speak only of TestAIx. Do they need AppAIx wording before go-live?
+2. ~~Legal pages~~: decided 12-18, AppAIx wording added (see below); have your lawyer read it before go-live.
 3. **Order.** Next: the old-design pages, each marked as TestAIx where it is (teams, customers, integrations, governed autonomy, blog), then partners and careers.
 
 ## Rule: AppAIx claims need a source (decided 12-10)
@@ -68,3 +68,23 @@ Every AppAIx claim on the site must be in the AppAIx pre-seed deck (v3), or in c
 
 ## 2026-12-18: old-design pages rebuilt
 Rebuilt in src/pages, each marked as TestAIx where it is about TestAIx: solutions/qa, solutions/engineering, solutions/b2b-saas, use-cases (Teams hub, #everyone), testaix/integrations, testaix/governed-autonomy, case-studies, resources (blog) and its 3 articles (published 2026-11-05), company/partners, company/join-the-team. Still old design on purpose: privacy, terms, disclaimer, subscribe, subscribe-return, testsubscribe, testsubscribe-return. CI/CD, CLI and MCP are stated as Team and Enterprise (plan feature ciCd: team + standard in the product).
+
+## 2026-12-18: from the sales site (decisions in order, one by one)
+New pages, all in the new design and the existing build:
+
+| URL | Page | Notes |
+|---|---|---|
+| `/testaix/probe` | Probe | Menu Products > TestAIx. Mentions Recheck (built 12-18). Probe is switched on per environment, not per plan, so the page doesn't say Free includes it |
+| `/testaix/evidence-pack` | Clickable sample evidence pack | Fictional Acme data, clickable steps and the hold or ship call |
+| `/testaix/journey-check` | Journey Check | A guided first run on the Free plan. The sales site's "two scores" and waitlist are left out: the product doesn't make scores, and no email sign-up |
+| `/testaix/vs-playwright`, `/testaix/vs-qa-contractor` | Comparisons | CI/CD row fixed: one command from the pipeline on Team and Enterprise (the sales site said "roadmap"). No other competitor pages |
+| `/tools` and `/tools/*` (7) | Free tools | Readiness score, journey risk scorecard, 15-point checklist, critical flow mapper, test case writer, postmortem template, QA cost calculator. All run in the browser, no email, nothing sent |
+| `/resources/release-day-bugs` | Release Day bug library (12) | |
+| `/croaky` | Meet Captain Croak | Socials: only X @Croaky369 is linked (marked Live on the sales site); LinkedIn, Reddit, GitHub, YouTube say "Coming soon". The Croak, The Pond, Bug Hunt Live and the Academy are parked and not shown |
+| `/appaix/solutions` and `/operations`, `/finance`, `/it` | AppAIx by team | Claims checked against the AppAIx code (12-18): the 7 starters (`platform/frontend/templates.js`), Entra ID/Okta/Google/OIDC/OAuth 2.0, roles, production approval (migration 048), audit log, sealed secrets with a credential gate, organization and project budgets. Finance examples are labelled as examples, not starters |
+
+- **Prices** follow live sentraix.com/pricing: test case executions, not credits (Free 50; Individual 200 at $39, Team 800 at $99, launch prices until January 2027; extra $25 per 200). The sales site's "500 credits / $25 per 1,000 credits" is converted.
+- **Logos**: Formidium and Coolie added (names only, no logo files) to `/`, `/testaix` and `/case-studies`; GoBro still left out (12-10 rule). `/case-studies` also carries the "15 findings, 11 held up" quote.
+- **Legal**: privacy, terms and responsible use (still old design) got AppAIx paragraphs: what AppAIx processes and why, who is responsible for published apps, connect only to allowed systems. Draft wording: have your lawyer read it.
+- **GitHub starter kit**: shown on `/tools` as "Coming soon" without the sales site's January 15, 2027 date.
+- Menu: Products (Probe, Sample evidence pack, AppAIx Solutions by team), Teams (AppAIx by team), Resources (Free tools, Bug library, Meet Captain Croak). Footer lists all of them, plus Journey Check and the two comparisons.

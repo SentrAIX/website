@@ -1,0 +1,86 @@
+---
+title: Release readiness score | Free tool | SentrAIx
+description: Twelve questions about the release in front of you. Get a score out of 100, the weak spots by area and what to fix first. Free, no signup, runs in your browser.
+name: Release readiness score
+section: resources
+updated: 2026-12-18
+breadcrumbs: true
+cta: /disclaimer | Start testing free
+---
+  <section class="hero" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
+    <div style="max-width:820px">
+      <span class="eyebrow signal">Free tool · No signup</span>
+      <h1 class="display" style="font-size:clamp(42px,5.4vw,72px)">Is this release <span class="mark">ready to ship?</span></h1>
+      <p class="lead">Twelve questions about the release in front of you. Get a score out of 100, the weak spots by area and Captain Croak's verdict.</p>
+    </div>
+  </div></section>
+
+  <section class="section mist"><div class="wrap">
+    <div class="tool rv" id="quiz" style="max-width:920px">
+      <p class="small">Runs in your browser. Nothing you choose is sent anywhere.</p>
+      <div id="qs"></div>
+      <div class="actions"><button class="btn" type="button" id="go">Score my release</button><span class="small" id="left"></span></div>
+      <div class="result" id="out" hidden aria-live="polite"></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="cta rv">
+      <div>
+        <h2 class="h1">Want the flows checked for you?</h2>
+        <p class="lead">TestAIx walks your signup, billing and permission journeys in a real browser and brings the evidence. Start on the Free plan.</p>
+      </div>
+      <div class="actions"><a class="btn light" href="/disclaimer">Start testing free</a><a class="btn ghost-light" href="/tools">More free tools</a></div>
+    </div>
+  </div></section>
+
+<script>
+(function () {
+  var Q = [
+    ['Flows', 'The flows touched by this release are written down by name'],
+    ['Flows', 'Signup to first value ran end to end on staging'],
+    ['Flows', 'Billing or plan changes ran end to end, if this release touches money'],
+    ['Flows', 'Each role your app has was checked, not only admin'],
+    ['Evidence', 'Failures come with screenshots and steps'],
+    ['Evidence', 'Skipped or untested paths are listed, not hidden'],
+    ['Evidence', 'Someone looked at the test results, not just the green badge'],
+    ['Process', 'Code written by AI tools was read by a person who did not prompt it'],
+    ['Process', 'There is a rollback plan you could run in 15 minutes'],
+    ['Process', 'Support knows what changed and what to watch for'],
+    ['Ownership', 'One named person makes the ship or hold call'],
+    ['Ownership', 'Nobody is shipping on a Friday afternoon without a reason'],
+  ];
+  var CH = [['Yes', 2], ['Partly', 1], ['No', 0]];
+  var ans = Q.map(function () { return null; });
+  var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  document.getElementById('qs').innerHTML = Q.map(function (q, i) {
+    return '<div class="q"><p><small>' + (i + 1) + ' of 12 · ' + q[0] + '</small>' + esc(q[1]) + '</p><span class="seg" role="group" aria-label="' + esc(q[1]) + '">' +
+      CH.map(function (c, j) { return '<button type="button" aria-pressed="false" data-i="' + i + '" data-j="' + j + '">' + c[0] + '</button>'; }).join('') + '</span></div>';
+  }).join('');
+  var left = document.getElementById('left');
+  function count() { var n = ans.filter(function (a) { return a === null; }).length; left.textContent = n ? n + ' left to answer' : 'All answered'; }
+  document.getElementById('qs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    ans[+b.dataset.i] = +b.dataset.j;
+    [].forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    count();
+  });
+  count();
+  document.getElementById('go').addEventListener('click', function () {
+    var out = document.getElementById('out');
+    if (ans.some(function (a) { return a === null; })) { out.hidden = false; out.innerHTML = '<p class="body">Answer all twelve first. “Not sure” counts as No.</p>'; return; }
+    var total = 0, areas = {};
+    Q.forEach(function (q, i) { var v = CH[ans[i]][1]; total += v; areas[q[0]] = areas[q[0]] || [0, 0]; areas[q[0]][0] += v; areas[q[0]][1] += 2; });
+    var score = Math.round(total / 24 * 100);
+    var verdict = score >= 80 ? ['Ship it, with your eyes open.', 'The basics are covered. Keep the weak spots below on the list for the next release.']
+      : score >= 50 ? ['Not yet. Fix the weak spots first.', 'Most of the release is covered, but the gaps below are where customer-facing bugs get through.']
+      : ['Hold the release.', 'Too much is unchecked to call it ready. Start with the flows and the evidence.'];
+    var weak = Q.map(function (q, i) { return { q: q, a: ans[i] }; }).filter(function (x) { return x.a > 0; }).sort(function (a, b) { return b.a - a.a; });
+    out.hidden = false;
+    out.innerHTML = '<div class="score">' + score + '<span style="font-size:24px;color:var(--text-3)">/100</span></div>' +
+      '<h2 class="h3" style="margin-top:12px">' + verdict[0] + '</h2><p class="body">' + verdict[1] + '</p>' +
+      '<div class="bars">' + Object.keys(areas).map(function (k) { var p = Math.round(areas[k][0] / areas[k][1] * 100); return '<div><span>' + k + '</span><span class="b"><i style="width:' + p + '%"></i></span><span>' + p + '%</span></div>'; }).join('') + '</div>' +
+      (weak.length ? '<h3 class="h3" style="margin-top:24px">Fix first</h3><ul class="checks">' + weak.slice(0, 5).map(function (x) { return '<li><span><b>' + (x.a === 2 ? 'No' : 'Partly') + ':</b> ' + esc(x.q[1]) + '</span></li>'; }).join('') + '</ul>' : '<p class="body" style="margin-top:16px">No weak spots. Rare. Ribbit.</p>');
+  });
+})();
+</script>

@@ -1,0 +1,106 @@
+---
+title: Critical flow mapper | What to test first | SentrAIx
+description: Pick your app type and what it does. Get the ten flows most likely to cost you money or trust, ranked, with a reason and a test for each. Free, no signup.
+name: Critical flow mapper
+section: resources
+updated: 2026-12-18
+breadcrumbs: true
+cta: /disclaimer | Start testing free
+---
+  <section class="hero" style="padding-top:clamp(32px,4vw,56px)"><div class="wrap">
+    <div style="max-width:820px">
+      <span class="eyebrow signal">Free tool · No signup</span>
+      <h1 class="display" style="font-size:clamp(42px,5.4vw,72px)">What should you <span class="mark">test first</span> in your app?</h1>
+      <p class="lead">Pick your app type and what it does. Get the ten flows most likely to cost you money or trust, ranked, with a reason and a test for each.</p>
+    </div>
+  </div></section>
+
+  <section class="section mist"><div class="wrap">
+    <div class="split" style="align-items:start;margin:0">
+      <div class="tool rv">
+        <h2 class="h3">Your app</h2>
+        <div class="opts" id="type" style="margin-top:12px">
+          <label><input type="radio" name="t" value="saas" checked> B2B SaaS</label>
+          <label><input type="radio" name="t" value="fintech"> Fintech or payments</label>
+          <label><input type="radio" name="t" value="shop"> E-commerce</label>
+          <label><input type="radio" name="t" value="market"> Marketplace</label>
+          <label><input type="radio" name="t" value="health"> Healthcare portal</label>
+          <label><input type="radio" name="t" value="mvp"> AI-built MVP</label>
+        </div>
+        <h2 class="h3" style="margin-top:28px">It has</h2>
+        <div class="opts" id="has" style="margin-top:12px">
+          <label><input type="checkbox" value="subs" checked> Subscriptions or paid plans</label>
+          <label><input type="checkbox" value="trial" checked> Free trials</label>
+          <label><input type="checkbox" value="teams" checked> Teams and invites</label>
+          <label><input type="checkbox" value="roles" checked> More than one user role</label>
+          <label><input type="checkbox" value="sso"> SSO or social login</label>
+          <label><input type="checkbox" value="coupon"> Coupons or promo codes</label>
+          <label><input type="checkbox" value="upload"> File uploads</label>
+          <label><input type="checkbox" value="email" checked> Emails users must click</label>
+          <label><input type="checkbox" value="tenant"> Several customer organizations in one app</label>
+          <label><input type="checkbox" value="money"> Users send or receive money</label>
+        </div>
+        <p class="small" style="margin-top:20px">Runs in your browser. Nothing you choose is sent anywhere.</p>
+      </div>
+      <div class="rv">
+        <h2 class="h3" id="head">Your top 10 flows to test first</h2>
+        <ol class="ranked" id="list" style="margin-top:16px" aria-live="polite"></ol>
+        <div class="actions"><button class="btn sm" type="button" id="copy">Copy as a checklist</button><a class="btn sm ghost" href="/disclaimer">Let TestAIx walk the first one</a></div>
+      </div>
+    </div>
+  </div></section>
+
+<script>
+(function () {
+  // flow: [title, why, how to test, risk, base score, needs (feature or app type, empty = everyone), type boosts]
+  var F = [
+    ['Pay and unlock the plan', 'Payment succeeds, access does not change. The classic.', 'Pay with a test card, then check the plan badge and one paid-only feature.', 'Revenue', 9, ['subs'], {}],
+    ['Declined card and retry', 'The retry is where double charges hide.', 'Pay with a card that declines, then retry with a good one. Expect exactly one charge.', 'Revenue', 8, ['subs', 'money', 'shop', 'market'], { fintech: 2, shop: 2 }],
+    ['Signup to first value', 'If new users never reach the product, nothing else matters.', 'Walk signup all the way to a usable account, then sign out and back in.', 'Revenue', 8.5, [], { saas: 1, mvp: 2 }],
+    ['Upgrade, downgrade and proration', 'Mid-cycle changes are where invoices go wrong.', 'Change plan mid-cycle and compare the invoice with the plan page.', 'Revenue', 7.5, ['subs'], { saas: 1 }],
+    ['Trial to paid conversion', 'Trials quietly die when the end date is off by a day.', 'Move a trial to its last day and convert it. Check dates in two time zones.', 'Revenue', 7, ['trial'], {}],
+    ['Role and permission boundaries', 'A member opening an admin page is a security problem.', 'Sign in as each role and type the URLs it should not reach.', 'Security', 8, ['roles'], { health: 2, fintech: 1 }],
+    ['Invite a teammate', 'Expired or resent invites strand new users.', 'Accept an invite from a fresh browser, then open an expired one.', 'High', 6.5, ['teams'], { saas: 1 }],
+    ['Email verification link', 'Links expire, land in spam or open the wrong account.', 'Open the link late, twice and in another browser.', 'High', 6, ['email'], {}],
+    ['Cancel and access removal', 'Customers keep or lose features at the wrong time.', 'Cancel, then check paid features today and after the period ends.', 'High', 6, ['subs'], {}],
+    ['Login and session expiry', 'Every user hits it every day.', 'Let a session expire mid-form, then sign in again. Nothing should be lost silently.', 'Medium', 5.5, [], {}],
+    ['Password reset', 'A reset link that works twice is an open door.', 'Use a reset link, then open it again.', 'Medium', 5, [], { health: 1, fintech: 1 }],
+    ['SSO and social login', 'A second sign-in method can create a second account.', 'Sign up with email, then sign in with SSO using the same address.', 'High', 5.5, ['sso'], {}],
+    ['Coupons and promo codes', 'Codes that stack or repeat give away revenue.', 'Apply the same code twice, then two codes together.', 'Revenue', 6, ['coupon'], { shop: 1 }],
+    ['File uploads', 'Large, empty or odd files break the page or the storage.', 'Upload an empty file, a very large one and one with an odd name.', 'Medium', 4.5, ['upload'], {}],
+    ['Data stays in its organization', 'One customer seeing another customer\'s data ends contracts.', 'Create look-alike records in two test organizations and search from each.', 'Security', 8.5, ['tenant'], {}],
+    ['Sending and receiving money', 'Amounts, rounding and duplicates cost real money.', 'Send an odd amount, send it twice quickly, and check both balances.', 'Revenue', 9.5, ['money', 'fintech'], { fintech: 1 }],
+    ['Cart to order confirmation', 'An order that never confirms is a lost sale and a support ticket.', 'Add items, change quantities, pay, and check the order and its email.', 'Revenue', 9, ['shop', 'market'], { shop: 1 }],
+    ['Refunds and returns', 'Refunds that go to the wrong place or twice are hard to undo.', 'Refund part of an order, then the rest. Check totals and stock.', 'Revenue', 6.5, ['shop', 'market'], {}],
+    ['Seller lists, buyer finds', 'A listing nobody can find earns nobody anything.', 'Publish a listing as a seller, then find and buy it as a buyer.', 'Revenue', 8, ['market'], {}],
+    ['Patients see only their own records', 'One wrong record on screen is a reportable incident.', 'Sign in as two test patients and open each other\'s record URLs.', 'Security', 9.5, ['health'], {}],
+    ['Booking an appointment', 'Double bookings and lost slots erode trust fast.', 'Book the same slot from two browsers at once.', 'High', 7.5, ['health'], {}],
+    ['Every button does what it says', 'AI-built screens often have buttons wired to nothing.', 'Click every primary button on the main screens and check something happened.', 'High', 7, ['mvp'], {}],
+    ['Data saves and comes back', 'Saved forms that do not persist look fine until a reload.', 'Save a form, reload the page and sign in again. Check every field.', 'High', 7.5, ['mvp'], { saas: 0.5 }],
+  ];
+  var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var NAMES = { saas: 'B2B SaaS', fintech: 'Fintech or payments', shop: 'E-commerce', market: 'Marketplace', health: 'Healthcare portal', mvp: 'AI-built MVP' };
+  var chip = { Revenue: 'soon', Security: 'soon', High: '', Medium: '' };
+  var top = [];
+  function run() {
+    var t = document.querySelector('#type input:checked').value;
+    var has = [].slice.call(document.querySelectorAll('#has input:checked')).map(function (x) { return x.value; });
+    var have = has.concat([t]);
+    top = F.filter(function (f) { return !f[5].length || f[5].some(function (n) { return have.indexOf(n) >= 0; }); })
+      .map(function (f) { return { f: f, s: f[4] + (f[6][t] || 0) }; })
+      .sort(function (a, b) { return b.s - a.s; }).slice(0, 10).map(function (x) { return x.f; });
+    document.getElementById('head').textContent = 'Your top ' + top.length + ' flows to test first · ' + NAMES[t];
+    document.getElementById('list').innerHTML = top.map(function (f) {
+      return '<li><span><b>' + esc(f[0]) + '</b><small>' + esc(f[1]) + '</small><small><b style="display:inline;font-size:14px">Test it:</b> ' + esc(f[2]) + '</small></span><span class="chip ' + chip[f[3]] + '">' + (f[3] === 'Revenue' ? 'Revenue risk' : f[3] === 'Security' ? 'Security risk' : f[3]) + '</span></li>';
+    }).join('');
+  }
+  document.getElementById('type').addEventListener('change', run);
+  document.getElementById('has').addEventListener('change', run);
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = top.map(function (f, i) { return '[ ] ' + (i + 1) + '. ' + f[0] + ': ' + f[2]; }).join('\n');
+    var b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Copy failed: select the list instead'; });
+  });
+  run();
+})();
+</script>
