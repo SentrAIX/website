@@ -91,7 +91,7 @@ export const nav = [
       { href: '/contact', title: 'Contact', text: 'Talk to us' },
     ],
   },
-  { label: 'Pricing', href: '/pricing', id: 'pricing' },
+  { label: 'TestAIx pricing', href: '/pricing', id: 'pricing' },
 ];
 
 export const footer = [

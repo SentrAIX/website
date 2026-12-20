@@ -99,6 +99,7 @@ main:focus{outline:none}
 .nav-cta{margin-left:auto;display:flex;align-items:center;gap:8px}
 .nav-cta .signin{font-size:15px;font-weight:600;text-decoration:none;color:var(--charcoal);padding:0 12px}
 .nav-cta .signin:hover{color:var(--ink)}
+.nav-items>a,.nav-trigger,.nav-cta .signin,.nav-cta .btn{white-space:nowrap}
 .menu-btn{display:none;margin-left:auto;height:40px;padding:0 14px;border-radius:9px;border:1px solid var(--line-2);background:#fff;font-weight:700;font-size:15px;cursor:pointer}
 
 /* sections */
