@@ -1821,3 +1821,7 @@ body.paused .st2-pen{animation-play-state:paused}
 .notes li>div{min-width:0}
 .notes .code,.page-hero .code{white-space:pre-wrap;overflow-wrap:anywhere}
 .integ-ci details .code{margin-bottom:12px}
+
+/* plan cards: line up price, ticks, buttons and lists across cards */
+@supports (grid-template-rows:subgrid){.lplan{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:14px}.lplans{row-gap:0}.lplan ul{align-content:start}}
+@media (max-width:1080px){.lplans{row-gap:28px}}
