@@ -1816,3 +1816,8 @@ body.paused .st2-pen{animation-play-state:paused}
 @media (max-width:940px){.axcs{grid-template-columns:1fr;gap:28px}}
 .foot .fcol-both b,.foot .fcol-co b{border-bottom:2px solid var(--ax);padding-bottom:6px}
 .foot .fh{min-height:28px}
+
+/* long commands wrap instead of widening the page */
+.notes li>div{min-width:0}
+.notes .code,.page-hero .code{white-space:pre-wrap;overflow-wrap:anywhere}
+.integ-ci details .code{margin-bottom:12px}

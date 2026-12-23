@@ -3,7 +3,6 @@
 # Renamed and retired URLs
 /testaix/probe  /probe  301
 /testaix/governed-autonomy  /governed-autonomy  301
-/testaix/integrations  /testaix/product?section=capabilities  301
 /testaix/faq  /qna  301
 /testaix/tools  /resources  301
 /appaix/tools  /appaix  301
@@ -61,7 +60,7 @@
 /company/join-the-team  /company  301!
 /product/azure  /azure  301!
 /product/governed-autonomy  /governed-autonomy  301!
-/product/integrations  /testaix/product?section=capabilities  301!
+/product/integrations  /testaix/integrations  301!
 /join-the-team  /company  301!
 /compare  /testaix  301!
 /product.html  /testaix  301!
