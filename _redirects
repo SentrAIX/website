@@ -86,4 +86,5 @@
 /Index.html  /  301!
 #
 # Anything else: the 404 page (keep last)
+/events  /  301!
 /*  /404.html  404
