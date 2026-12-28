@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payment status | SentrAIx</title>
+<meta name="description" content="Payment status.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3EFE5">
+
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/manrope-600.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.fa4e456df9.css">
+<noscript><style>.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}.appear,.late,.later,.stamp{opacity:1}.ring{stroke-dashoffset:0}</style></noscript>
+
+<script src="/assets/js/analytics.0a34fbd58b.js"></script>
+<style>/* clean checkout footer */.site-footer{padding-top:0!important}.site-footer .foot-bottom{border-top:0;margin-top:0}</style>
+</head>
+<body data-page="subscribe-return">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="6" height="6" fill="#fff"/><path d="M0 0 V6" stroke="#2F405C" stroke-width="1.1" opacity=".55"/></pattern>
+    <pattern id="hatchG" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0 V6" stroke="#2E7D32" stroke-width="1.1" opacity=".5"/></pattern>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="SentrAIx home"><img src="/assets/images/sentraix-logo.svg" alt="SentrAIx" width="133" height="38"/></a>
+    <button id="menu-btn" type="button" hidden></button><div id="nav-items" hidden></div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><section style="padding:64px 0 96px"><div class="wrap" style="max-width:760px">
+<h1 id="h">Checking your payment&hellip;</h1>
+<p class="sec-a" id="p" style="margin:12px 0 28px"></p>
+<a class="btn" id="b" href="/" hidden>Back to home</a>
+</div></section>
+<script>
+(async function () {
+  var h = document.getElementById('h'), p = document.getElementById('p'), b = document.getElementById('b');
+  var id = new URLSearchParams(location.search).get('session_id');
+  try {
+    if (!id) throw new Error('no session');
+    var s = await (await fetch('/api/appaix-checkout?session_id=' + encodeURIComponent(id))).json();
+    if (s.status === 'complete') {
+      h.textContent = 'Payment received. Thank you.';
+      p.textContent = 'We are emailing ' + (s.customerEmail || 'you') + ' about your AppAIx plan. It takes a minute or two. Open that email to sign in.';
+    } else if (s.status === 'open') {
+      h.textContent = 'Your payment did not go through.';
+      p.textContent = 'You have not been charged. You can try again.';
+      b.href = '/appaix/subscribe' + (new URLSearchParams(location.search).get('plan') === 'team' ? '?plan=team' : ''); b.textContent = 'Try again';
+    } else { throw new Error('unknown'); }
+  } catch (e) {
+    h.textContent = 'We could not check your payment.';
+    p.innerHTML = 'If you were charged, you will get a receipt by email. Questions? <a href="/contact?product=AppAIx&amp;interest=Pricing">Contact us</a>.';
+  }
+  b.hidden = false;
+})();
+</script></main>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-bottom"><span>&copy; <span id="year">2026</span> SentrAIx, Aurora, Illinois. U.S. patent pending.</span>
+    <nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav></div>
+</div></footer>
+
+<script src="/assets/js/site.f021a073b1.js" defer></script>
+</body>
+</html>
