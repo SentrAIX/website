@@ -46,17 +46,24 @@
 <script>
 (async function () {
   var h = document.getElementById('h'), p = document.getElementById('p'), b = document.getElementById('b');
-  var id = new URLSearchParams(location.search).get('session_id');
+  var q = new URLSearchParams(location.search), id = q.get('session_id'), back = null;
+  // Bought inside AppAIx: the way back to its Plan page
+  try { back = new URL(q.get('back')); } catch (e) {}
+  if (back && back.origin !== 'https://appaix.sentraix.com' && back.hostname !== 'appaix.localhost') back = null;
   try {
     if (!id) throw new Error('no session');
     var s = await (await fetch('/api/appaix-checkout?session_id=' + encodeURIComponent(id))).json();
     if (s.status === 'complete') {
       h.textContent = 'Payment received. Thank you.';
-      p.textContent = 'We are emailing ' + (s.customerEmail || 'you') + ' about your AppAIx plan. It takes a minute or two. Open that email to sign in.';
+      if (back) {
+        p.textContent = q.get('kind') ? 'Your credits are being added to your organization.' : 'Your organization is moving to its new plan.';
+        b.href = back.href; b.textContent = 'Back to AppAIx';
+      } else p.textContent = 'We are emailing ' + (s.customerEmail || 'you') + ' about your AppAIx plan. It takes a minute or two. Open that email to sign in.';
     } else if (s.status === 'open') {
       h.textContent = 'Your payment did not go through.';
       p.textContent = 'You have not been charged. You can try again.';
-      b.href = '/appaix/subscribe' + (new URLSearchParams(location.search).get('plan') === 'team' ? '?plan=team' : ''); b.textContent = 'Try again';
+      if (back) back.searchParams.delete('billing');
+      b.href = back ? back.href : '/appaix/subscribe' + (new URLSearchParams(location.search).get('plan') === 'team' ? '?plan=team' : ''); b.textContent = 'Try again';
     } else { throw new Error('unknown'); }
   } catch (e) {
     h.textContent = 'We could not check your payment.';

@@ -41,7 +41,7 @@
 <main id="main" tabindex="-1"><section style="padding:48px 0 72px"><div class="wrap" style="max-width:760px">
 <h1 id="buy-title">Subscribe to AppAIx Individual</h1>
 <p class="sec-a" id="buy-sub" style="margin:12px 0 8px">Billed monthly. Cancel any time.</p>
-<p class="sec" style="margin:0 0 28px">Use the email address you want to sign in with. We create your account for it as soon as you have paid.</p>
+<p class="sec" id="buy-email" style="margin:0 0 28px">Use the email address you want to sign in with. We create your account for it as soon as you have paid.</p>
 <div id="checkout"></div>
 <p id="err" role="alert" hidden style="margin-top:16px">Checkout could not load. Please try again, or <a href="/contact?product=AppAIx&amp;interest=Pricing">contact us</a>.</p>
 </div></section>
@@ -50,13 +50,30 @@
 (async function () {
   var err = document.getElementById('err'), sub = document.getElementById('buy-sub');
   var plan = new URLSearchParams(location.search).get('plan') === 'team' ? 'team' : 'individual';
-  if (plan === 'team') { document.getElementById('buy-title').textContent = 'Subscribe to AppAIx Team'; document.title = 'Subscribe to AppAIx Team | SentrAIx'; }
+  // Started inside AppAIx: the purchase is made there and its form comes after the #; "back" is AppAIx's Plan page
+  var q = new URLSearchParams(location.search), secret = decodeURIComponent(location.hash.slice(1)), kind = q.get('kind');
+  if (!/^cs_(live|test)_\w+_secret_/.test(secret)) secret = '';
+  if (secret) {
+    var note = document.getElementById('buy-email'), back = null;
+    try { back = new URL(q.get('back')); } catch (e) {}
+    note.textContent = '';
+    if (back && (back.origin === 'https://appaix.sentraix.com' || back.hostname === 'appaix.localhost')) {
+      back.searchParams.delete('billing');
+      var a = document.createElement('a'); a.href = back.href; a.textContent = 'Back to AppAIx'; note.appendChild(a);
+    }
+  }
+  if (secret && kind) {
+    var what = kind === 'run-credits' ? 'Run credits' : 'AI credits';
+    document.getElementById('buy-title').textContent = 'Buy ' + what; document.title = 'Buy ' + what + ' | SentrAIx';
+    sub.textContent = 'Paid once. They add to your plan and do not expire.';
+  } else if (plan === 'team') { document.getElementById('buy-title').textContent = 'Subscribe to AppAIx Team'; document.title = 'Subscribe to AppAIx Team | SentrAIx'; }
   try {
     var cfg = await (await fetch('/api/appaix-checkout?config=1')).json();
     if (!cfg.publishableKey) throw new Error('not set up');
-    sub.textContent = '$' + (cfg.prices[plan] / 100).toLocaleString('en-US') + ' a month. Cancel any time.';
+    if (!(secret && kind)) sub.textContent = '$' + (cfg.prices[plan] / 100).toLocaleString('en-US') + ' a month. Cancel any time.';
     var checkout = await Stripe(cfg.publishableKey).createEmbeddedCheckoutPage({
       fetchClientSecret: async function () {
+        if (secret) return secret;
         var r = await fetch('/api/appaix-checkout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ plan: plan }) });
         var d = await r.json();
         if (!d.clientSecret) throw new Error(d.error || 'no session');
