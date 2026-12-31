@@ -1020,7 +1020,11 @@ a.channel:hover{border-color:#C9CFDA}
 .hlp-msg.bot{background:var(--bg)}
 .hlp-msg.me{background:var(--primary);color:#fff;justify-self:end}
 .hlp-msg a{color:inherit;font-weight:600}
-.hlp-more{display:block;margin-top:6px;font-size:13px}
+.hlp-msg p{margin:0}.hlp-msg p+p,.hlp-msg p+ul,.hlp-msg ul+p{margin-top:8px}.hlp-msg ul{margin:0;padding-left:18px}.hlp-msg li+li{margin-top:4px}.hlp-msg{overflow-wrap:anywhere}
+.hlp-chips[hidden]{display:none}.hlp-form button:disabled{opacity:.5}
+.hlp-dots{display:inline-flex;gap:5px;padding:5px 0}.hlp-dots i{width:7px;height:7px;border-radius:50%;background:var(--text-3);animation:hlpdot 1.2s infinite}.hlp-dots i:nth-child(2){animation-delay:.2s}.hlp-dots i:nth-child(3){animation-delay:.4s}
+@keyframes hlpdot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hlp-dots i{animation:none;opacity:.6}}
 .hlp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
 .hlp-chips .tab{min-height:30px;font-size:13px;padding:0 12px}
 .hlp-form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--border)}

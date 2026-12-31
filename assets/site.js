@@ -519,21 +519,15 @@ const TOOLS = [
 /* ---------- THE POND ---------- */
 /* ---------- CASE STUDIES ---------- */
 /* ---------- SIGNUP (replaces the old disclaimer-first flow) ---------- */
-/* ---------- Croaky helper (on-site assistant, answers from QnA) ---------- */
-const HELPER_EXTRA = [{q:'What is AppAIx? app builder web app internal tool', a:'AppAIx is our second product. You describe an app, an agent plans it with you, writes the code and hosts it with SSO, roles and two-person approval. It is open to SentrAIx customers first. New here? Ask for access on the contact page and pick AppAIx.'},
-  {q:'What is Probe? exploratory testing edge cases break my app', a:'Probe is my favourite part of TestAIx. I try empty fields, odd dates, very long text, saving twice and cancelling halfway, then check whether the app still behaves. Every finding comes with steps and evidence. See /probe.'},
-  {q:'How much does TestAIx cost? Price of the team plan, individual plan and enterprise', a:'Founding 100 pricing, until '+CONFIG.offerEnds+': Free is $0, Individual is $39 a month (was $99), Team is $99 a month (was $299) and Enterprise is custom. No per-seat fees on any plan. See /pricing.'},
-  {q:'What free tools do you have? Journey check scorecard checklist field guide', a:'Four, all free: Journey Check, the Journey Risk Scorecard, the AI-code release checklist and my Field Guide to Bugs. See /resources.'},
-  {q:'How do I get the newsletter?', a:'The Croak is my weekly email (/the-croak).'}
-];
-const HELPER_STARTERS = ['Do you charge per seat?','Can I start free?','Does TestAIx replace our QA team?','Who is Croaky?'];
+/* ---------- Ask Croaky: the AI assistant (netlify/functions/ask.mjs), answers from this website's pages ---------- */
+const HELPER_STARTERS = ['What is AppAIx?','What does TestAIx do?','How much do they cost?','Can I start free?'];
 function helperHTML() {
   return `<button class="hlp-btn" type="button" aria-expanded="false" aria-controls="hlp" ${track('helper_open')}>${croakyImg('hlp-av','')}<span>Ask Croaky</span></button>
   <div class="hlp" id="hlp" role="dialog" aria-label="Ask Croaky" hidden>
-    <div class="hlp-top">${croakyImg('hlp-av','')}<div><b>Ask Croaky</b><small>Answers from our QnA. Humans for everything else.</small></div><button type="button" class="hlp-x" aria-label="Close">×</button></div>
-    <div class="hlp-log" aria-live="polite"><div class="hlp-msg bot">Ribbit. Ask me about pricing, the free plan, security or what I eat.</div></div>
+    <div class="hlp-top">${croakyImg('hlp-av','')}<div><b>Ask Croaky</b><small>AI assistant. He can make mistakes.</small></div><button type="button" class="hlp-x" aria-label="Close">×</button></div>
+    <div class="hlp-log" aria-live="polite"><div class="hlp-msg bot">Ribbit! I'm Croaky. Ask me anything about AppAIx or TestAIx.</div></div>
     <div class="hlp-chips">${HELPER_STARTERS.map(q=>`<button type="button" class="tab">${q}</button>`).join('')}</div>
-    <form class="hlp-form"><label class="sr" for="hlp-q">Your question</label><input id="hlp-q" placeholder="Type a question" autocomplete="off"/><button class="btn compact" type="submit">Ask</button></form>
+    <form class="hlp-form"><label class="sr" for="hlp-q">Your question</label><input id="hlp-q" placeholder="Type a question" maxlength="600" autocomplete="off"/><button class="btn compact" type="submit">Ask</button></form>
   </div>`;
 }
 
@@ -1242,23 +1236,34 @@ function schema(key) {
 
 /* ---------- homepage one-field URL form ---------- */
 bindCaptures(document.querySelector('.site-footer'));
-(function helper() {
+(async function helper() {
+  // The button shows only when the assistant is set up on this site.
+  let ready = false; try { ready = sessionStorage.getItem('sx-ask') === '1'; } catch {}
+  if (!ready) { ready = await fetch('/api/ask').then(r => r.ok ? r.json() : null).then(d => d?.ready === true).catch(() => false); if (!ready) return; try { sessionStorage.setItem('sx-ask', '1'); } catch {} }
   const wrap = document.createElement('div'); wrap.className = 'hlp-wrap'; wrap.innerHTML = helperHTML(); document.body.appendChild(wrap);
-  const btn = $('.hlp-btn', wrap), box = $('.hlp', wrap), log = $('.hlp-log', wrap), inp = $('#hlp-q', wrap);
+  const btn = $('.hlp-btn', wrap), box = $('.hlp', wrap), log = $('.hlp-log', wrap), inp = $('#hlp-q', wrap), chips = $('.hlp-chips', wrap), send = $('.hlp-form button', wrap);
   const open = (o) => { box.hidden = !o; btn.setAttribute('aria-expanded', String(o)); if (o) inp.focus(); };
   btn.addEventListener('click', () => open(box.hidden)); $('.hlp-x', wrap).addEventListener('click', () => { open(false); btn.focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) { open(false); btn.focus(); } });
-  const words = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !['the','and','you','does','what','can','for','our','your','how','are','with','this'].includes(w));
-  const say = (t, who) => { const d = document.createElement('div'); d.className = 'hlp-msg ' + who; d.innerHTML = t; log.appendChild(d); log.scrollTop = log.scrollHeight; };
-  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ask = q => { if (!q.trim()) return; say(esc(q), 'me'); emit('helper_question');
-    const qw = words(q); let best = null, bs = 0;
-    [...FAQ, ...HELPER_EXTRA].forEach(f => { const fw = words(f.q + ' ' + f.a); const s = qw.reduce((n, w) => n + (fw.some(x => x.startsWith(w) || w.startsWith(x)) ? 1 : 0), 0) / Math.max(1, qw.length); if (s > bs) { bs = s; best = f; } });
-    setTimeout(() => { if (best && bs >= .5) say(`${esc(best.a).replace(/#\/([a-z-]+)/g,'<a href="/$1">/$1</a>')}<a class="hlp-more" href="/qna">More in QnA</a>`, 'bot');
-      else say('I don\'t know that one yet, and I don\'t guess. Ask the humans: <a href="/contact">contact the team</a>.', 'bot'); }, 350);
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // His answers: plain text with **bold**, "- " lists and links to our own pages; anything else stays text.
+  const LINK = /\[([^\]\n]+)\]\(((?:\/(?!\/)|https:\/\/(?:appaix|app\.testaix)\.sentraix\.com)[^\s)]*)\)/g;
+  const rich = t => { let html = '', list = false; const line = s => esc(s).replace(LINK, '<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    for (const l of t.split('\n')) { const m = /^\s*[-*•]\s+(.*)/.exec(l); if (m) { html += (list ? '' : '<ul>') + '<li>' + line(m[1]) + '</li>'; list = true; } else { if (list) html += '</ul>'; list = false; if (l.trim()) html += '<p>' + line(l) + '</p>'; } }
+    return html + (list ? '</ul>' : ''); };
+  const say = (html, who) => { const d = document.createElement('div'); d.className = 'hlp-msg ' + who; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
+  const talk = []; let busy = false;
+  const ask = async q => { q = q.trim(); if (!q || busy) return; busy = send.disabled = true; chips.hidden = true; inp.value = ''; say(esc(q), 'me'); emit('helper_question');
+    const wait = say('<span class="hlp-dots" role="img" aria-label="Croaky is thinking"><i></i><i></i><i></i></span>', 'bot');
+    let answer = null, status = 0;
+    try { const r = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: [...talk, { role: 'user', text: q }].slice(-8) }) }); status = r.status; if (r.ok) answer = (await r.json()).answer; } catch {}
+    if (answer) { talk.push({ role: 'user', text: q }, { role: 'assistant', text: answer }); wait.innerHTML = rich(answer); }
+    else wait.innerHTML = status === 429 ? 'That\'s a lot of questions at once. Give me a minute, then ask again.' : 'I couldn\'t answer just now. Please try again, or <a href="/contact">contact the team</a>.';
+    // A long answer is read from its first line.
+    log.scrollTop = wait.offsetTop - log.offsetTop - 10; busy = send.disabled = false; if (!box.hidden) inp.focus();
   };
   $$('.hlp-chips button', wrap).forEach(b => b.addEventListener('click', () => ask(b.textContent)));
-  $('.hlp-form', wrap).addEventListener('submit', e => { e.preventDefault(); ask(inp.value); inp.value = ''; });
+  $('.hlp-form', wrap).addEventListener('submit', e => { e.preventDefault(); ask(inp.value); });
 })();
 
 /* router */
